@@ -6,7 +6,7 @@ import { linkWa } from "@/data/kontak";
 import { bacaPrefill } from "@/lib/saran";
 import type { Errors } from "@/lib/validasi";
 
-const kotak = "mt-1 block min-h-12 w-full rounded-xl border border-redup/50 bg-white px-3 text-base aria-[invalid=true]:border-galat";
+const kotak = "mt-1 block min-h-12 w-full rounded-3xl border border-batas bg-transparent px-5 text-base placeholder:text-abu/70 aria-[invalid=true]:border-galat";
 
 function Galat({ id, pesan }: { id: keyof Errors; pesan?: string }) {
   return pesan ? <p id={`galat-${id}`} className="mt-1 text-sm font-semibold text-galat">{pesan}</p> : null;
@@ -30,7 +30,7 @@ function Pilihan({ nama, judul, opsi, errors }: { nama: "gender" | "level" | "wa
       <legend className="font-semibold">{judul}</legend>
       <div className="mt-2 flex flex-wrap gap-2">
         {opsi.map(([nilai, label]) => (
-          <label key={nilai} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-redup/50 bg-white px-4 has-checked:border-biru has-checked:bg-biru has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-biru">
+          <label key={nilai} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-batas px-5 has-checked:border-kobalt has-checked:bg-kobalt has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-gading">
             <input type="radio" name={nama} value={nilai} className="sr-only" />
             {label}
           </label>
@@ -94,9 +94,9 @@ export default function FormTrial() {
 
   if (hasil?.status === "sukses") {
     return (
-      <div ref={sukses} tabIndex={-1} role="status" className="rounded-xl border-2 border-biru p-6">
-        <h2 className="text-xl font-bold">Pendaftaran terkirim.</h2>
-        <p className="mt-2 text-redup">Admin akan menghubungi kamu lewat WhatsApp untuk menyepakati jadwal Trial Gratis.</p>
+      <div ref={sukses} tabIndex={-1} role="status" className="rounded-xl border border-gading/40 p-6">
+        <h2 className="text-xl font-semibold">Pendaftaran terkirim.</h2>
+        <p className="mt-2 text-abu">Admin akan menghubungi kamu lewat WhatsApp untuk menyepakati jadwal Trial Gratis.</p>
       </div>
     );
   }
@@ -122,7 +122,7 @@ export default function FormTrial() {
       <Pilihan nama="level" judul="Kemampuan sekarang" errors={errors} opsi={[["nol", "Mulai dari nol"], ["lancar", "Sudah bisa, mau lancar"]]} />
       <Pilihan nama="waktu" judul="Waktu yang cocok" errors={errors} opsi={[["pagi", "Pagi"], ["siang", "Siang"], ["sore", "Sore"], ["malam", "Malam"]]} />
       <div>
-        <label htmlFor="catatan" className="font-semibold">Catatan <span className="font-normal text-redup">(opsional)</span></label>
+        <label htmlFor="catatan" className="font-semibold">Catatan <span className="font-normal text-abu">(opsional)</span></label>
         <textarea id="catatan" rows={3} maxLength={500} className={`${kotak} py-2`} {...atribut("catatan", errors)} />
         <Galat id="catatan" pesan={errors.catatan} />
       </div>
@@ -146,7 +146,7 @@ export default function FormTrial() {
       {hasil?.status === "invalid" && <p role="alert" className="sr-only">Ada isian yang perlu diperbaiki.</p>}
 
       <div>
-        <button type="submit" disabled={!siap || mengirim} className="tombol tombol-biru w-full">
+        <button type="submit" disabled={!siap || mengirim} className="tombol tombol-aksen w-full">
           {mengirim ? "Mengirim..." : "Daftar Trial Gratis"}
         </button>
         <noscript>
@@ -155,7 +155,7 @@ export default function FormTrial() {
             <a className="tautan" href={linkWa("Assalamu'alaikum, saya mau daftar Trial Gratis Ngaji Space.")}>WhatsApp admin</a>.
           </p>
         </noscript>
-        <p className="mt-3 text-sm text-redup">Data kamu hanya dipakai untuk menghubungi soal Trial Gratis.</p>
+        <p className="mt-3 text-sm text-abu">Data kamu hanya dipakai untuk menghubungi soal Trial Gratis.</p>
       </div>
     </form>
   );

@@ -15,14 +15,14 @@ export default function DaftarGuru() {
   const [filter, setFilter] = useState<"semua" | Gender>("semua");
   return (
     <>
-      <div role="group" aria-label="Saring guru" className="flex gap-2">
+      <div role="group" aria-label="Saring guru" className="flex justify-center gap-2">
         {pilihan.map((p) => (
           <button
             key={p.nilai}
             type="button"
             aria-pressed={filter === p.nilai}
             onClick={() => setFilter(p.nilai)}
-            className="min-h-11 cursor-pointer rounded-lg border border-garis bg-white px-5 font-semibold transition-colors hover:border-biru aria-pressed:border-biru aria-pressed:bg-biru aria-pressed:text-white"
+            className="pil-pilihan px-5"
           >
             {p.label}
           </button>

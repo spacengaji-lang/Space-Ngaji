@@ -1,40 +1,39 @@
 @import "tailwindcss";
 
+/* Gaya gelap: kanvas onyx, kartu grafit, teks gading, satu warna aksi (kobalt). Tanpa bayangan. */
 @theme {
-  --color-biru: #0b3d91;
-  --color-biru-muda: #1f62d0;
-  --color-langit: #e7f0fd;
-  --color-es: #f3f7fd;
-  --color-putih: #ffffff;
-  --color-terang: #a8ccff;
-  --color-label: #1f62d0;
-  --color-tinta: #13203b;
-  --color-redup: #47566f;
-  --color-garis: #d8e2f1;
-  --color-galat: #a32d1e;
-  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
-  --shadow-kartu: 0 18px 40px -18px rgb(11 61 145 / 0.22);
+  --color-kanvas: #171721;
+  --color-kartu: #1e1e2a;
+  --color-isian: #272735;
+  --color-batas: #70707d;
+  --color-gading: #ededf3;
+  --color-abu: #c3c3cc;
+  --color-kobalt: #5266eb;
+  --color-galat: #ffa8a8;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-judul: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-weight-medium: 420;
+  --font-weight-semibold: 480;
 }
 
 @layer base {
+  :root { color-scheme: dark; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-  body { background: var(--color-putih); color: var(--color-tinta); line-height: 1.7; font-weight: 500; }
-  h1, h2, h3 { font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+  body { background: var(--color-kanvas); color: var(--color-gading); line-height: 1.5; }
+  h1, h2, h3 { font-family: var(--font-judul); font-stretch: 112%; font-weight: 480; line-height: 1.15; letter-spacing: 0.01em; text-wrap: balance; }
   p { text-wrap: pretty; }
-  :focus-visible { outline: 2px solid var(--color-biru-muda); outline-offset: 3px; }
-  footer :focus-visible, .latar-gelap :focus-visible { outline-color: var(--color-terang); }
+  :focus-visible { outline: 2px solid var(--color-gading); outline-offset: 3px; }
 }
 
 @layer components {
-  .wadah { @apply mx-auto w-full max-w-[1116px] px-5 sm:px-5; }
-  .tombol { @apply inline-flex min-h-13 cursor-pointer items-center justify-center gap-2 rounded-lg px-7 font-semibold transition-colors disabled:cursor-wait disabled:opacity-60; }
-  .tombol-aksen { @apply bg-biru-muda text-white hover:bg-biru; }
-  .tombol-terang { @apply bg-white text-biru hover:bg-langit; }
-  .tombol-biru { @apply bg-biru text-white hover:bg-biru-muda; }
-  .tombol-garis { @apply border border-white/50 text-white hover:bg-white/10; }
-  .tautan { @apply font-semibold text-biru-muda underline decoration-1 underline-offset-4 hover:decoration-2; }
-  .judul-bagian { @apply text-3xl text-biru sm:text-4xl; }
-  .kartu { @apply overflow-hidden rounded-lg border border-garis bg-white; }
-  .bagian { @apply relative py-20 sm:py-28; }
+  .wadah { @apply mx-auto w-full max-w-[1240px] px-5; }
+  .tombol { @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 transition-colors disabled:cursor-wait disabled:opacity-60; }
+  .tombol-aksen { @apply bg-kobalt text-white hover:bg-[#4354c8]; }
+  .tombol-garis { @apply border border-gading/70 text-gading hover:bg-gading/10; }
+  .tautan { @apply text-gading underline decoration-1 underline-offset-4 hover:decoration-2; }
+  .judul-bagian { @apply text-[2rem] sm:text-[2.625rem]; }
+  .kartu { @apply overflow-hidden rounded-xl bg-kartu; }
+  .bagian { @apply relative py-18; }
+  .pil-pilihan { @apply min-h-11 cursor-pointer rounded-full border border-gading/25 px-4 transition-colors hover:border-gading aria-pressed:border-kobalt aria-pressed:bg-kobalt aria-pressed:text-white; }
 }

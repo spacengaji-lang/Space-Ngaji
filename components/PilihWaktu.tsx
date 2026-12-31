@@ -13,29 +13,27 @@ const waktu = [
 export default function PilihWaktu() {
   const [pilih, setPilih] = useState<(typeof waktu)[number] | null>(null);
   return (
-    <div className="rounded-lg border border-garis bg-white p-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
-      <div>
-        <p id="tanya-waktu" className="font-semibold text-biru">Biasanya sempat kapan?</p>
-        <div role="group" aria-labelledby="tanya-waktu" className="mt-3 flex flex-wrap gap-2">
+    <div className="mx-auto max-w-2xl">
+      <p id="tanya-waktu" className="text-sm text-abu">Biasanya sempat kapan?</p>
+      <div className="mt-3 flex flex-col items-stretch gap-3 rounded-3xl border border-gading/25 bg-kanvas/70 p-2 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between sm:rounded-full">
+        <div role="group" aria-labelledby="tanya-waktu" className="grid grid-cols-4 gap-1 sm:flex">
           {waktu.map((w) => (
             <button
               key={w[0]}
               type="button"
               aria-pressed={pilih?.[0] === w[0]}
               onClick={() => setPilih(w)}
-              className="min-h-11 cursor-pointer rounded-lg border border-garis px-4 transition-colors hover:border-biru-muda aria-pressed:border-biru-muda aria-pressed:bg-biru-muda aria-pressed:text-white"
+              className="min-h-11 cursor-pointer rounded-full px-2 transition-colors hover:bg-gading/10 aria-pressed:bg-gading aria-pressed:text-kanvas sm:px-4"
             >
               {w[1]}
             </button>
           ))}
         </div>
-      </div>
-      <div className="mt-4 sm:mt-0 sm:text-right">
-        <p aria-live="polite" className="text-sm text-redup">{pilih ? `Sip, ${pilih[2]}.` : "Pilih satu, nanti terisi di form."}</p>
-        <Link href={pilih ? `/trial?waktu=${pilih[0]}` : "/trial"} className="tombol tombol-biru mt-2 w-full sm:w-auto">
-          Lanjut daftar
+        <Link href={pilih ? `/trial?waktu=${pilih[0]}` : "/trial"} className="tombol tombol-aksen">
+          Coba Trial Gratis
         </Link>
       </div>
+      <p aria-live="polite" className="mt-3 text-sm text-abu">{pilih ? `Sip, ${pilih[2]}. Pilihanmu sudah terisi di form.` : "Pilih satu, nanti terisi di form."}</p>
     </div>
   );
 }

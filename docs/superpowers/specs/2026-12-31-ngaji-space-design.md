@@ -110,3 +110,7 @@ Trial adalah satu sesi 30 menit **(usulan)**.
 ## Diserahkan ke pengerja
 
 Susunan komponen, jenis huruf, kalimat konten, isi data contoh, dan pustaka tes.
+
+## Revisi tampilan: gaya gelap (referensi Mercury)
+
+Menggantikan gaya biru-putih dan Poppins. Kanvas #171721, kartu #1e1e2a, teks #ededf3, satu warna aksi #5266eb, kontrol berbentuk pil, tanpa bayangan. Font Inter (isi) dan Archivo lebar (judul). Foto tetap. Beranda interaktif: pilih waktu di hero, tab level, isi sesi, hitung paket.

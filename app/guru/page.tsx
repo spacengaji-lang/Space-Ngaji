@@ -10,7 +10,7 @@ export default function ProfilGuru() {
       <KepalaHalaman judul="Profil Guru">
         Murid laki-laki belajar dengan ustadz, murid perempuan dengan ustadzah. Data guru masih contoh.
       </KepalaHalaman>
-      <div className="bagian bg-putih">
+      <div className="bagian">
         <div className="wadah"><DaftarGuru /></div>
       </div>
     </>

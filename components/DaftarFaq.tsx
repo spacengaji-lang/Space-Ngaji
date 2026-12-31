@@ -2,14 +2,14 @@ import { faq } from "@/data/faq";
 
 export default function DaftarFaq() {
   return (
-    <div className="border-t border-garis">
+    <div className="border-t border-gading/10">
       {faq.map((f) => (
-        <details key={f.tanya} name="faq" className="group border-b border-garis">
-          <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold hover:text-biru-muda">
+        <details key={f.tanya} name="faq" className="group border-b border-gading/10">
+          <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold hover:text-white">
             {f.tanya}
-            <span aria-hidden className="text-2xl text-biru-muda transition-transform group-open:rotate-45">+</span>
+            <span aria-hidden className="text-2xl text-abu transition-transform group-open:rotate-45">+</span>
           </summary>
-          <p className="pb-5 text-redup">{f.jawab}</p>
+          <p className="pb-5 text-abu">{f.jawab}</p>
         </details>
       ))}
     </div>

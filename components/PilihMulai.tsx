@@ -26,7 +26,7 @@ export default function PilihMulai() {
 
   return (
     <div>
-      <div role="tablist" aria-label="Kamu yang mana?" onKeyDown={geser} className="flex gap-1 overflow-x-auto border-b border-garis">
+      <div role="tablist" aria-label="Kamu yang mana?" onKeyDown={geser} className="flex gap-1 overflow-x-auto py-1">
         {pilihan.map((x, i) => (
           <button
             key={x.id}
@@ -38,20 +38,20 @@ export default function PilihMulai() {
             aria-selected={i === aktif}
             tabIndex={i === aktif ? 0 : -1}
             onClick={() => setAktif(i)}
-            className="-mb-px min-h-12 shrink-0 cursor-pointer border-b-3 border-transparent px-3 text-redup transition-colors hover:text-biru aria-selected:border-biru-muda aria-selected:font-semibold aria-selected:text-biru sm:px-5"
+            className="min-h-11 shrink-0 cursor-pointer rounded-full px-4 text-abu transition-colors hover:text-gading aria-selected:bg-gading aria-selected:text-kanvas sm:px-5"
           >
             {x.tab}
           </button>
         ))}
       </div>
-      <div id="panel-mulai" role="tabpanel" aria-labelledby={`tab-${p.id}`} className="mt-8 grid items-center gap-8 md:grid-cols-2 md:gap-14">
+      <div id="panel-mulai" role="tabpanel" aria-labelledby={`tab-${p.id}`} className="mt-6 grid items-center gap-8 rounded-xl bg-kartu p-5 md:grid-cols-2 md:gap-10 md:p-8">
         <div className="relative aspect-4/3 overflow-hidden rounded-lg">
           <Image key={p.foto} src={`/foto/${p.foto}.jpg`} alt="" fill sizes="(min-width: 768px) 520px, 100vw" className="object-cover transition-opacity duration-500 starting:opacity-0" />
         </div>
         <div>
-          <h3 className="text-2xl text-biru sm:text-3xl">{p.judul}</h3>
-          <p className="mt-3 text-redup">{p.isi}</p>
-          <Link href={p.level ? `/trial?level=${p.level}` : "/trial"} className="tombol tombol-biru mt-6">Coba Trial Gratis</Link>
+          <h3 className="text-2xl sm:text-[2rem]">{p.judul}</h3>
+          <p className="mt-3 text-abu">{p.isi}</p>
+          <Link href={p.level ? `/trial?level=${p.level}` : "/trial"} className="tombol tombol-garis mt-6">Coba Trial Gratis</Link>
         </div>
       </div>
     </div>

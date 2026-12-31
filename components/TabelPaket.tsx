@@ -11,19 +11,19 @@ const keterangan: Record<number, string> = {
 
 export default function TabelPaket({ denganTombol = false }: { denganTombol?: boolean }) {
   return (
-    <ul className="border-t-2 border-tinta">
+    <ul className="">
       {paket.map((p) => (
-        <li key={p.id} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-b border-garis py-4 sm:grid-cols-[1.4fr_1fr_8rem]">
+        <li key={p.id} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-b border-gading/10 py-5 last:border-0 sm:grid-cols-[1.4fr_1fr_8rem]">
           <div>
-            <p className="text-lg font-bold">
-              {p.nama} <span className="font-normal text-redup">· {p.sesi} sesi</span>
+            <p className="text-lg font-semibold">
+              {p.nama} <span className="font-normal text-abu">· {p.sesi} sesi</span>
             </p>
-            <p className="text-sm text-redup">{keterangan[p.sesi]}</p>
+            <p className="text-sm text-abu">{keterangan[p.sesi]}</p>
           </div>
-          <p className="order-last col-span-2 text-sm tabular-nums text-redup sm:order-none sm:col-span-1">
+          <p className="order-last col-span-2 text-sm tabular-nums text-abu sm:order-none sm:col-span-1">
             {formatRupiah(perSesi(p))} per sesi
           </p>
-          <p className="text-right text-xl font-extrabold tabular-nums">{formatRupiah(p.harga)}</p>
+          <p className="text-right text-xl font-semibold tabular-nums">{formatRupiah(p.harga)}</p>
           {denganTombol && (
             <Link
               href="/trial"

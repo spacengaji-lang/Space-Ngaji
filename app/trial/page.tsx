@@ -10,7 +10,7 @@ export default function Trial() {
       <KepalaHalaman judul="Daftar Trial Gratis">
         Satu sesi privat 30 menit tanpa biaya. Isi data di bawah, admin yang akan menghubungi kamu.
       </KepalaHalaman>
-      <div className="bagian bg-putih">
+      <div className="bagian">
         <div className="wadah max-w-2xl"><div className="kartu p-6 sm:p-9"><FormTrial /></div></div>
       </div>
     </>
