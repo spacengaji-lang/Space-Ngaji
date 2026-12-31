@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {};
+// Foto sudah dikecilkan sebelum disimpan, jadi tidak perlu layanan pengubah gambar di server.
+const nextConfig: NextConfig = { images: { unoptimized: true } };
 
 export default nextConfig;

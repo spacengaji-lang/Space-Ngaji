@@ -7,7 +7,8 @@ const kirim = vi.mocked(kirimKeSheet);
 
 let alamat = "1.1.1.1";
 let nomor = 0;
-vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-forwarded-for": alamat }) }));
+let ipCloudflare = "";
+vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-forwarded-for": alamat, ...(ipCloudflare && { "cf-connecting-ip": ipCloudflare }) }) }));
 
 const form = (ubah: Record<string, string> = {}) => {
   const f = new FormData();
@@ -51,4 +52,16 @@ test("kiriman keenam dari alamat yang sama dibatasi", async () => {
   for (let i = 0; i < 5; i++) expect(await daftarTrial(form())).toEqual({ status: "sukses" });
   expect(await daftarTrial(form())).toEqual({ status: "dibatasi" });
   expect(kirim).toHaveBeenCalledTimes(5);
+});
+
+test("di Cloudflare, alamat dibaca dari cf-connecting-ip, bukan header yang bisa dipalsukan", async () => {
+  kirim.mockResolvedValue(true);
+  ipCloudflare = "203.0.113.9";
+  for (let i = 0; i < 5; i++) {
+    alamat = `palsu-${i}`;
+    expect(await daftarTrial(form())).toEqual({ status: "sukses" });
+  }
+  alamat = "palsu-6";
+  expect(await daftarTrial(form())).toEqual({ status: "dibatasi" });
+  ipCloudflare = "";
 });

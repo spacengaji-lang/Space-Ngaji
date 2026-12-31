@@ -14,8 +14,9 @@ export async function daftarTrial(form: FormData): Promise<HasilTrial> {
   const hasil = validasiTrial(Object.fromEntries(form));
   if (!hasil.ok) return { status: "invalid", errors: hasil.errors };
 
-  // Alamat dari header hanya bisa dipercaya di belakang proxy (misalnya Vercel).
-  const alamat = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "tak-dikenal";
+  // cf-connecting-ip diisi Cloudflare. x-forwarded-for bisa disisipi pengunjung, jadi hanya cadangan.
+  const h = await headers();
+  const alamat = h.get("cf-connecting-ip") || h.get("x-forwarded-for")?.split(",")[0].trim() || "tak-dikenal";
   if (!bolehKirim(alamat)) return { status: "dibatasi" };
 
   const kirimanId = String(form.get("kirimanId") ?? "");
