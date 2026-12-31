@@ -11,7 +11,7 @@ export default function Harga() {
       <h1 className="judul-halaman">Harga</h1>
       <p className="mt-4 max-w-xl text-redup">Semua paket berisi sesi privat 1:1 selama 30 menit per sesi.</p>
       <div className="mt-10 max-w-3xl">
-        <TabelPaket />
+        <TabelPaket denganTombol />
         <p className="mt-4 text-sm text-redup">
           {aturanSisaSesi} Lewat dari itu, sisa sesi hangus. Aturan ini berlaku untuk paket bulanan.
         </p>

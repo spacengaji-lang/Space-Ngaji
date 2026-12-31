@@ -1,9 +1,9 @@
 import type { DataTrial } from "@/lib/validasi";
 
-type Opsi = { env?: Record<string, string | undefined>; fetchFn?: typeof fetch };
+type Opsi = { env?: Record<string, string | undefined>; fetchFn?: typeof fetch; id?: string };
 
 /** Hanya untuk server: membaca secret dari environment variable. */
-export async function kirimKeSheet(data: DataTrial, { env = process.env, fetchFn = fetch }: Opsi = {}): Promise<boolean> {
+export async function kirimKeSheet(data: DataTrial, { env = process.env, fetchFn = fetch, id }: Opsi = {}): Promise<boolean> {
   const url = env.SHEETS_WEBHOOK_URL;
   const secret = env.SHEETS_WEBHOOK_SECRET;
 
@@ -20,7 +20,7 @@ export async function kirimKeSheet(data: DataTrial, { env = process.env, fetchFn
     const res = await fetchFn(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ secret, data }),
+      body: JSON.stringify({ secret, id, data }),
       signal: AbortSignal.timeout(10_000),
     });
     const balasan = res.ok ? await res.json() : null;

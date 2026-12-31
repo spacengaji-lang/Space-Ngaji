@@ -9,6 +9,7 @@ function muat({ adaSheet = true, secret = "rahasia" as string | null } = {}) {
   const baris: unknown[][] = [];
   const sheet = { appendRow: (r: unknown[]) => baris.push(r) };
   let dibuat = adaSheet;
+  const cache = new Map<string, string>();
   const konteks = vm.createContext({
     SpreadsheetApp: { getActiveSpreadsheet: () => ({
       getSheetByName: () => (dibuat ? sheet : null),
@@ -16,6 +17,7 @@ function muat({ adaSheet = true, secret = "rahasia" as string | null } = {}) {
     }) },
     PropertiesService: { getScriptProperties: () => ({ getProperty: () => secret }) },
     LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
+    CacheService: { getScriptCache: () => ({ get: (k: string) => cache.get(k) ?? null, put: (k: string, v: string) => cache.set(k, v) }) },
     ContentService: { MimeType: { JSON: "json" }, createTextOutput: (s: string) => ({ isi: s, setMimeType() { return this; } }) },
   });
   vm.runInContext(kode, konteks);
@@ -55,4 +57,14 @@ test("sheet Trial dibuat dengan baris judul", () => {
   kirim(JSON.stringify({ secret: "rahasia", data }));
   expect(baris).toHaveLength(2);
   expect(baris[0][0]).toBe("Waktu daftar");
+});
+
+test("kiriman yang diulang tidak menambah baris, kecuali isinya berubah", () => {
+  const { baris, kirim } = muat();
+  const sama = JSON.stringify({ secret: "rahasia", id: "abc12345", data });
+  expect(kirim(sama)).toEqual({ ok: true });
+  expect(kirim(sama)).toEqual({ ok: true });
+  expect(baris).toHaveLength(1);
+  kirim(JSON.stringify({ secret: "rahasia", id: "abc12345", data: { ...data, waktu: "pagi" } }));
+  expect(baris).toHaveLength(2);
 });

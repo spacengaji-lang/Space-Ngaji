@@ -38,6 +38,10 @@ export default function FormTrial() {
   const [hasil, setHasil] = useState<HasilTrial | null>(null);
   const [mengirim, setMengirim] = useState(false);
   const terkunci = useRef(false); // menahan klik ganda sebelum tombol sempat nonaktif
+  const kirimanId = useRef(""); // sama untuk setiap percobaan ulang, agar Sheet tidak menulis baris dobel
+  // Sebelum JavaScript siap, tombol nonaktif: kiriman bawaan browser akan hilang dan menaruh data di URL.
+  const [siap, setSiap] = useState(false);
+  useEffect(() => setSiap(true), []);
   const form = useRef<HTMLFormElement>(null);
   const sukses = useRef<HTMLDivElement>(null);
   const errors = hasil?.status === "invalid" ? hasil.errors : {};
@@ -54,6 +58,8 @@ export default function FormTrial() {
     terkunci.current = true;
     setMengirim(true);
     const data = new FormData(e.currentTarget);
+    kirimanId.current ||= `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    data.set("kirimanId", kirimanId.current);
     startTransition(async () => {
       try {
         setHasil(await daftarTrial(data));
@@ -115,9 +121,15 @@ export default function FormTrial() {
       {hasil?.status === "invalid" && <p role="alert" className="sr-only">Ada isian yang perlu diperbaiki.</p>}
 
       <div>
-        <button type="submit" disabled={mengirim} className="tombol w-full">
+        <button type="submit" disabled={!siap || mengirim} className="tombol w-full">
           {mengirim ? "Mengirim..." : "Daftar Trial Gratis"}
         </button>
+        <noscript>
+          <p className="mt-3 font-semibold">
+            Form ini butuh JavaScript. Daftar lewat{" "}
+            <a className="tautan" href={linkWa("Assalamu'alaikum, saya mau daftar Trial Gratis Ngaji Space.")}>WhatsApp admin</a>.
+          </p>
+        </noscript>
         <p className="mt-3 text-sm text-redup">Data kamu hanya dipakai untuk menghubungi soal Trial Gratis.</p>
       </div>
     </form>

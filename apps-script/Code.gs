@@ -15,6 +15,10 @@ function doPost(e) {
   var kunci = LockService.getScriptLock();
   kunci.waitLock(5000);
   try {
+    // Pengulangan kiriman yang sama (misalnya setelah waktu habis) tidak menambah baris.
+    var cache = CacheService.getScriptCache();
+    var sidik = JSON.stringify(d);
+    if (isi.id && cache.get(isi.id) === sidik) return balas(true);
     var buku = SpreadsheetApp.getActiveSpreadsheet();
     var sheet = buku.getSheetByName("Trial");
     if (!sheet) {
@@ -23,6 +27,7 @@ function doPost(e) {
     }
     // Tanda petik di depan nomor menjaga Sheet tidak mengubahnya jadi angka.
     sheet.appendRow([new Date(), aman(d.nama), "'" + d.wa, d.usia, aman(d.gender), aman(d.level), aman(d.waktu), aman(d.catatan)]);
+    if (isi.id) cache.put(isi.id, sidik, 21600);
   } finally {
     kunci.releaseLock();
   }

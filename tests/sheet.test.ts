@@ -17,6 +17,13 @@ test("sukses mengirim secret dan data", async () => {
   expect(JSON.parse(init.body as string)).toEqual({ secret: "rahasia", data });
 });
 
+test("id kiriman ikut dikirim", async () => {
+  const fetchFn = balas('{"ok":true}');
+  await kirimKeSheet(data, { env, fetchFn, id: "abc12345" });
+  const [, init] = fetchFn.mock.calls[0] as unknown as [string, RequestInit];
+  expect(JSON.parse(init.body as string).id).toBe("abc12345");
+});
+
 test.each([['{"ok":false}', 200], ['{"ok":true}', 500], ["<html>Masuk</html>", 200], ["null", 200]])(
   "balasan %s (%i) dianggap gagal", async (body, status) => {
     vi.spyOn(console, "error").mockImplementation(() => {});

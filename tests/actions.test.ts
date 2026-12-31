@@ -28,5 +28,13 @@ test("hasil kirim menentukan status", async () => {
   kirim.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
   expect(await daftarTrial(form())).toEqual({ status: "gagal" });
   expect(await daftarTrial(form())).toEqual({ status: "sukses" });
-  expect(kirim).toHaveBeenLastCalledWith(expect.objectContaining({ wa: "6281234567890" }));
+  expect(kirim).toHaveBeenLastCalledWith(expect.objectContaining({ wa: "6281234567890" }), expect.anything());
+});
+
+test("id kiriman diteruskan ke Sheet, id aneh dibuang", async () => {
+  kirim.mockResolvedValue(true);
+  await daftarTrial(form({ kirimanId: "abc12345" }));
+  expect(kirim).toHaveBeenLastCalledWith(expect.anything(), { id: "abc12345" });
+  await daftarTrial(form({ kirimanId: "<x>" }));
+  expect(kirim).toHaveBeenLastCalledWith(expect.anything(), { id: undefined });
 });

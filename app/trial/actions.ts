@@ -12,5 +12,8 @@ export async function daftarTrial(form: FormData): Promise<HasilTrial> {
   const hasil = validasiTrial(Object.fromEntries(form));
   if (!hasil.ok) return { status: "invalid", errors: hasil.errors };
 
-  return { status: (await kirimKeSheet(hasil.data)) ? "sukses" : "gagal" };
+  const kirimanId = String(form.get("kirimanId") ?? "");
+  const id = /^[a-z0-9-]{8,64}$/.test(kirimanId) ? kirimanId : undefined;
+
+  return { status: (await kirimKeSheet(hasil.data, { id })) ? "sukses" : "gagal" };
 }
