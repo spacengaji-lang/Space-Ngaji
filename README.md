@@ -39,7 +39,7 @@ Satu alamat IP maksimal 5 pendaftaran per 10 menit. Hitungannya di memori tiap i
 Cloudflare Workers, lewat adapter [OpenNext](https://opennext.js.org/cloudflare).
 
 1. Dashboard Cloudflare > **Workers & Pages** > **Create** > hubungkan repo GitHub `Space-Ngaji`.
-2. Nama project harus `space-ngaji` (sama dengan `wrangler.jsonc`). Build command dikosongkan, deploy command `npm run deploy`.
+2. Nama project harus `space-ngaji` (sama dengan `wrangler.jsonc`). Build command `npm run build`, deploy command `npx wrangler deploy`.
 3. Setelah deploy pertama: **Settings > Variables and Secrets**, tambahkan `SHEETS_WEBHOOK_URL` dan `SHEETS_WEBHOOK_SECRET` bertipe **Secret**.
 
 Setiap push ke `main` akan ter-deploy otomatis. `npm run preview` menjalankan versi Cloudflare di komputer sendiri (di Windows tidak dijamin penuh).
