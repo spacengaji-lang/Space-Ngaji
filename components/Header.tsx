@@ -32,7 +32,7 @@ export default function Header() {
   return (
     <header className={`sticky top-0 z-40 transition-colors ${digulir || buka ? "bg-kanvas/90 backdrop-blur-md" : "bg-transparent"}`}>
       <div className="wadah flex min-h-[70px] flex-wrap items-center justify-between gap-x-2">
-        <Link href="/" className="flex items-center gap-2 text-lg font-semibold text-gading sm:gap-2.5 sm:text-xl">
+        <Link href="/" className="flex items-center gap-2 text-lg font-semibold text-tinta sm:gap-2.5 sm:text-xl">
           <Image src="/logo.svg" alt="" width={32} height={32} />
           Ngaji Space
         </Link>
@@ -47,7 +47,7 @@ export default function Header() {
               href={m.href}
               aria-current={path === m.href ? "page" : undefined}
               onClick={() => setBukaDi(null)}
-              className="flex min-h-11 items-center rounded-full text-[15px] text-abu hover:text-gading aria-[current=page]:text-gading md:px-4 md:aria-[current=page]:bg-gading/10"
+              className="flex min-h-11 items-center rounded-full text-[15px] text-redup hover:text-tinta aria-[current=page]:text-tinta md:px-4 md:aria-[current=page]:bg-tinta/10"
             >
               {m.label}
             </Link>

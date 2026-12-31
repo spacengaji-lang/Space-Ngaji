@@ -27,16 +27,16 @@ export default function HitungPaket() {
           </button>
         ))}
       </div>
-      <div aria-live="polite" className="mt-7 border-t border-gading/10 pt-6">
-        <p className="text-abu">{p.nama}, {p.sesi} sesi{p.bulanan && " per bulan"}</p>
+      <div aria-live="polite" className="mt-7 border-t border-tinta/10 pt-6">
+        <p className="text-redup">{p.nama}, {p.sesi} sesi{p.bulanan && " per bulan"}</p>
         <p className="mt-1 font-judul text-[2.625rem] font-semibold tabular-nums">{formatRupiah(p.harga)}</p>
-        <p className="mt-1 text-sm text-abu">
+        <p className="mt-1 text-sm text-redup">
           {formatRupiah(perSesi(p))} per sesi 30 menit
-          {hemat(p) > 0 && <span className="text-gading"> · hemat {formatRupiah(hemat(p))} dari beli satuan</span>}
+          {hemat(p) > 0 && <span className="text-tinta"> · hemat {formatRupiah(hemat(p))} dari beli satuan</span>}
         </p>
       </div>
       <Link href="/trial" className="tombol tombol-garis mt-6 w-full">Coba Trial Gratis dulu</Link>
-      {p.bulanan && <p className="mt-3 text-sm text-abu">{aturanSisaSesi}</p>}
+      {p.bulanan && <p className="mt-3 text-sm text-redup">{aturanSisaSesi}</p>}
     </div>
   );
 }

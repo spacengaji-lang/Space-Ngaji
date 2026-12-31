@@ -15,12 +15,12 @@ export default function KartuGuru({ guru: g }: { guru: Guru }) {
         <span aria-hidden className="relative -mt-12 grid size-24 place-items-center rounded-full border-4 border-kartu bg-isian font-judul text-4xl">
           {inisial}
         </span>
-        <h3 className="mt-4 text-xl">{g.nama} <span className="font-sans text-sm text-abu">(contoh)</span></h3>
-        <p className="mt-2 grow text-sm text-abu">{g.latar}</p>
+        <h3 className="mt-4 text-xl">{g.nama} <span className="font-sans text-sm text-redup">(contoh)</span></h3>
+        <p className="mt-2 grow text-sm text-redup">{g.latar}</p>
       </div>
-      <dl className="grid grid-cols-2 divide-x divide-gading/10 border-y border-gading/10 text-center">
-        <div className="flex flex-col-reverse px-2 py-3"><dt className="text-xs text-abu">Fokus</dt><dd className="text-sm font-semibold">{g.fokus.map((f) => namaFokus[f]).join(" & ")}</dd></div>
-        <div className="flex flex-col-reverse px-2 py-3"><dt className="text-xs text-abu">Waktu</dt><dd className="text-sm font-semibold capitalize">{g.waktu.join(", ")}</dd></div>
+      <dl className="grid grid-cols-2 divide-x divide-tinta/10 border-y border-tinta/10 text-center">
+        <div className="flex flex-col-reverse px-2 py-3"><dt className="text-xs text-redup">Fokus</dt><dd className="text-sm font-semibold">{g.fokus.map((f) => namaFokus[f]).join(" & ")}</dd></div>
+        <div className="flex flex-col-reverse px-2 py-3"><dt className="text-xs text-redup">Waktu</dt><dd className="text-sm font-semibold capitalize">{g.waktu.join(", ")}</dd></div>
       </dl>
       <div className="p-4">
         <Link href="/trial" className="tombol tombol-garis min-h-11 w-full text-sm" aria-label={`Coba Trial Gratis, ${g.nama}`}>Coba Trial Gratis</Link>

@@ -22,18 +22,18 @@ export default function SesiInteraktif() {
             aria-label={`${x.judul}, ${x.menit} menit`}
             onClick={() => setAktif(i)}
             style={{ flexGrow: x.menit }}
-            className="h-14 min-w-14 basis-0 cursor-pointer rounded-full bg-isian text-sm tabular-nums transition-colors hover:bg-batas aria-pressed:bg-gading aria-pressed:text-kanvas"
+            className="h-14 min-w-14 basis-0 cursor-pointer rounded-full bg-isian text-sm tabular-nums transition-colors hover:bg-batas aria-pressed:bg-tinta aria-pressed:text-kanvas"
           >
             {x.menit}&prime;
           </button>
         ))}
       </div>
       <div aria-live="polite" className="mt-5 min-h-36">
-        <p className="text-sm text-abu">Menit {b.mulai}–{b.mulai + b.menit}</p>
+        <p className="text-sm text-redup">Menit {b.mulai}–{b.mulai + b.menit}</p>
         <h3 className="mt-1 text-2xl">{b.judul}</h3>
-        <p className="mt-2 text-gading">{b.isi}</p>
+        <p className="mt-2 text-tinta">{b.isi}</p>
       </div>
-      <p className="text-sm text-abu">Ketuk bagiannya. Ini contoh susunan, guru menyesuaikan dengan kemampuanmu.</p>
+      <p className="text-sm text-redup">Ketuk bagiannya. Ini contoh susunan, guru menyesuaikan dengan kemampuanmu.</p>
     </div>
   );
 }

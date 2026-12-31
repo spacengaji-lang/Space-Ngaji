@@ -25,14 +25,15 @@ export default function Beranda() {
   return (
     <>
       <Muncul />
-      <section className="relative -mt-[70px] grid min-h-[min(100svh,52rem)] place-items-center overflow-hidden pt-[70px] text-center">
-        <Image src="/foto/hero.jpg" alt="Seorang perempuan menyapa gurunya lewat panggilan video" fill preload sizes="100vw" className="dekat-pelan object-cover object-[50%_30%]" />
-        <div aria-hidden className="absolute inset-0 bg-linear-to-b from-kanvas/80 via-kanvas/65 to-kanvas" />
-        <div className="wadah masuk relative py-14">
-          <h1 className="mx-auto max-w-4xl text-[2.625rem] font-[530] sm:text-[4.0625rem]">Belajar ngaji lagi, cukup 30&nbsp;menit.</h1>
-          <p className="mx-auto mt-5 max-w-lg text-lg">Kelas online satu guru satu murid untuk dewasa, dari nol atau untuk melancarkan.</p>
-          <div className="mt-10"><PilihWaktu /></div>
-          <Link href="#harga" className="tautan mt-4 inline-flex min-h-11 items-center">Hitung biayanya</Link>
+      <section className="wadah grid items-center gap-8 py-6 lg:min-h-[calc(100svh-70px)] lg:grid-cols-[1.1fr_1fr] lg:gap-12">
+        <div className="masuk order-2 lg:order-1">
+          <h1 className="text-[2.625rem] font-[530] sm:text-[3.5rem]">Belajar ngaji lagi, cukup 30&nbsp;menit.</h1>
+          <p className="mt-5 max-w-lg text-lg text-redup">Kelas online satu guru satu murid untuk dewasa, dari nol atau untuk melancarkan.</p>
+          <div className="mt-8"><PilihWaktu /></div>
+          <Link href="#harga" className="tautan mt-2 inline-flex min-h-11 items-center">Hitung biayanya</Link>
+        </div>
+        <div className="relative order-1 h-56 overflow-hidden rounded-xl sm:h-96 lg:order-2 lg:h-[34rem]">
+          <Image src="/foto/hero.jpg" alt="Seorang perempuan menyapa gurunya lewat panggilan video" fill preload sizes="(min-width: 1024px) 560px, 100vw" className="dekat-pelan object-cover object-[35%_center]" />
         </div>
       </section>
 
@@ -47,7 +48,7 @@ export default function Beranda() {
           <SesiInteraktif />
         </div>
         <div className="relative min-h-80 overflow-hidden rounded-xl">
-          <Image src="/foto/baca-pria.jpg" alt="Seorang pria membaca mushaf" fill sizes="(min-width: 768px) 600px, 100vw" className="dekat-pelan object-cover brightness-90" />
+          <Image src="/foto/baca-pria.jpg" alt="Seorang pria membaca mushaf" fill sizes="(min-width: 768px) 600px, 100vw" className="dekat-pelan object-cover" />
         </div>
       </section>
 
@@ -59,9 +60,9 @@ export default function Beranda() {
           <h2 className="judul-bagian">Kenapa satu guru satu murid?</h2>
           <dl className="berurutan mt-6">
             {alasan.map((a) => (
-              <div key={a.judul} className="border-t border-gading/10 py-5">
+              <div key={a.judul} className="border-t border-tinta/10 py-5">
                 <dt className="text-xl font-semibold">{a.judul}</dt>
-                <dd className="mt-1 text-abu">{a.isi}</dd>
+                <dd className="mt-1 text-redup">{a.isi}</dd>
               </div>
             ))}
           </dl>
@@ -76,7 +77,7 @@ export default function Beranda() {
               <li key={l.judul} className="kartu">
                 <div className="relative aspect-4/3 overflow-hidden"><Image src={`/foto/${l.foto}.jpg`} alt="" fill sizes="(min-width: 768px) 360px, 100vw" className={`dekat-pelan object-cover ${l.posisi}`} /></div>
                 <h3 className="px-8 pt-6 text-xl">{i + 1}. {l.judul}</h3>
-                <p className="px-8 pb-8 pt-2 text-abu">{l.isi}</p>
+                <p className="px-8 pb-8 pt-2 text-redup">{l.isi}</p>
               </li>
             ))}
           </ol>
@@ -86,7 +87,7 @@ export default function Beranda() {
       <section id="harga" className="wadah bagian muncul grid scroll-mt-16 items-start gap-10 md:grid-cols-[1fr_1.2fr] md:gap-14">
         <div>
           <h2 className="judul-bagian">Berapa biayanya?</h2>
-          <p className="mt-3 text-abu">Pilih seberapa sering, harganya langsung kelihatan.</p>
+          <p className="mt-3 text-redup">Pilih seberapa sering, harganya langsung kelihatan.</p>
           <Link href="/harga" className="tautan mt-2 inline-flex min-h-11 items-center">Lihat semua paket</Link>
           <div className="relative mt-6 hidden aspect-4/3 overflow-hidden rounded-xl md:block">
             <Image src="/foto/mushaf-kisi.jpg" alt="Sepasang tangan memegang mushaf" fill sizes="440px" className="dekat-pelan object-cover" />
@@ -100,7 +101,7 @@ export default function Beranda() {
           <h2 className="judul-bagian">Guru ngaji kami</h2>
           <Link href="/guru" className="tautan inline-flex min-h-11 items-center">Semua guru</Link>
         </div>
-        <p className="mt-2 text-abu">Profil di bawah masih contoh.</p>
+        <p className="mt-2 text-redup">Profil di bawah masih contoh.</p>
         <div className="berurutan mt-8 grid gap-4 md:grid-cols-3">
           {guru.slice(0, 3).map((g) => <KartuGuru key={g.id} guru={g} />)}
         </div>
@@ -110,7 +111,7 @@ export default function Beranda() {
         <div className="kartu grid md:grid-cols-2">
           <div className="self-center p-8 md:p-14">
             <h2 className="judul-bagian">Coba dulu 30 menit</h2>
-            <p className="mt-3 max-w-md text-abu">Tanpa biaya. Lanjut atau tidak, kamu yang tentukan.</p>
+            <p className="mt-3 max-w-md text-redup">Tanpa biaya. Lanjut atau tidak, kamu yang tentukan.</p>
             <Link href="/trial" className="tombol tombol-aksen mt-8">Daftar Trial Gratis</Link>
           </div>
           <div className="relative order-first h-96 overflow-hidden md:order-last md:h-[30rem]">

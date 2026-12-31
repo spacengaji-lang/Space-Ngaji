@@ -38,7 +38,7 @@ export default function PilihMulai() {
             aria-selected={i === aktif}
             tabIndex={i === aktif ? 0 : -1}
             onClick={() => setAktif(i)}
-            className="min-h-11 shrink-0 cursor-pointer rounded-full px-4 text-abu transition-colors hover:text-gading aria-selected:bg-gading aria-selected:text-kanvas sm:px-5"
+            className="min-h-11 shrink-0 cursor-pointer rounded-full px-4 text-redup transition-colors hover:text-tinta aria-selected:bg-tinta aria-selected:text-kanvas sm:px-5"
           >
             {x.tab}
           </button>
@@ -50,7 +50,7 @@ export default function PilihMulai() {
         </div>
         <div>
           <h3 className="text-2xl sm:text-[2rem]">{p.judul}</h3>
-          <p className="mt-3 text-abu">{p.isi}</p>
+          <p className="mt-3 text-redup">{p.isi}</p>
           <Link href={p.level ? `/trial?level=${p.level}` : "/trial"} className="tombol tombol-garis mt-6">Coba Trial Gratis</Link>
         </div>
       </div>
