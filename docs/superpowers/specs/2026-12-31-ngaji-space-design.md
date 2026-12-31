@@ -113,4 +113,4 @@ Susunan komponen, jenis huruf, kalimat konten, isi data contoh, dan pustaka tes.
 
 ## Revisi tampilan: gaya gelap (referensi Mercury)
 
-Menggantikan gaya biru-putih dan Poppins. Kanvas #171721, kartu #1e1e2a, teks #ededf3, satu warna aksi #5266eb, kontrol berbentuk pil, tanpa bayangan. Font Inter (isi) dan Archivo lebar (judul). Foto tetap. Beranda interaktif: pilih waktu di hero, tab level, isi sesi, hitung paket.
+Menggantikan gaya biru-putih dan Poppins. Kanvas #0d1526, kartu #14203a, teks #ededf3, satu warna aksi biru #1f62d0, kontrol berbentuk pil, tanpa bayangan. Font Inter (isi) dan Archivo lebar (judul). Foto tetap. Beranda interaktif: pilih waktu di hero, tab level, isi sesi, hitung paket. Gerakan: hero masuk bertahap, foto hero mendekat pelan, bagian muncul saat digulir.

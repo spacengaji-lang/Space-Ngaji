@@ -24,9 +24,9 @@ export default function Beranda() {
   return (
     <>
       <section className="relative -mt-[70px] grid min-h-[min(100svh,52rem)] place-items-center overflow-hidden pt-[70px] text-center">
-        <Image src="/foto/hero.jpg" alt="Seorang perempuan menyapa gurunya lewat panggilan video" fill preload sizes="100vw" className="object-cover object-[50%_30%]" />
+        <Image src="/foto/hero.jpg" alt="Seorang perempuan menyapa gurunya lewat panggilan video" fill preload sizes="100vw" className="dekat-pelan object-cover object-[50%_30%]" />
         <div aria-hidden className="absolute inset-0 bg-linear-to-b from-kanvas/80 via-kanvas/65 to-kanvas" />
-        <div className="wadah relative py-14">
+        <div className="wadah masuk relative py-14">
           <h1 className="mx-auto max-w-4xl text-[2.625rem] font-[530] sm:text-[4.0625rem]">Belajar ngaji lagi, cukup 30&nbsp;menit.</h1>
           <p className="mx-auto mt-5 max-w-lg text-lg">Kelas online satu guru satu murid untuk dewasa, dari nol atau untuk melancarkan.</p>
           <div className="mt-10"><PilihWaktu /></div>
@@ -34,12 +34,12 @@ export default function Beranda() {
         </div>
       </section>
 
-      <section id="untuk-siapa" className="wadah bagian scroll-mt-16">
+      <section id="untuk-siapa" className="wadah bagian muncul scroll-mt-16">
         <h2 className="judul-bagian mb-6">Kamu yang mana?</h2>
         <PilihMulai />
       </section>
 
-      <section className="wadah bagian grid gap-4 md:grid-cols-2">
+      <section className="wadah bagian muncul grid gap-4 md:grid-cols-2">
         <div className="kartu p-6 sm:p-8">
           <h2 className="mb-8 text-[2rem]">30 menit itu isinya apa?</h2>
           <SesiInteraktif />
@@ -49,7 +49,7 @@ export default function Beranda() {
         </div>
       </section>
 
-      <section className="wadah bagian grid items-center gap-10 md:grid-cols-2 md:gap-14">
+      <section className="wadah bagian muncul grid items-center gap-10 md:grid-cols-2 md:gap-14">
         <div className="relative aspect-4/5 overflow-hidden rounded-xl">
           <Image src="/foto/belajar-kafe.jpg" alt="Seorang perempuan berkerudung duduk di meja kafe" fill sizes="(min-width: 768px) 520px, 100vw" className="object-cover" />
         </div>
@@ -66,7 +66,7 @@ export default function Beranda() {
         </div>
       </section>
 
-      <section id="cara" className="bagian scroll-mt-16">
+      <section id="cara" className="bagian muncul scroll-mt-16">
         <div className="wadah">
           <h2 className="judul-bagian">Cara mulai</h2>
           <ol className="mt-8 grid gap-4 md:grid-cols-3">
@@ -81,7 +81,7 @@ export default function Beranda() {
         </div>
       </section>
 
-      <section id="harga" className="wadah bagian grid scroll-mt-16 items-start gap-10 md:grid-cols-[1fr_1.2fr] md:gap-14">
+      <section id="harga" className="wadah bagian muncul grid scroll-mt-16 items-start gap-10 md:grid-cols-[1fr_1.2fr] md:gap-14">
         <div>
           <h2 className="judul-bagian">Berapa biayanya?</h2>
           <p className="mt-3 text-abu">Pilih seberapa sering, harganya langsung kelihatan.</p>
@@ -93,7 +93,7 @@ export default function Beranda() {
         <HitungPaket />
       </section>
 
-      <section className="wadah bagian">
+      <section className="wadah bagian muncul">
         <div className="flex items-baseline justify-between gap-4">
           <h2 className="judul-bagian">Guru ngaji kami</h2>
           <Link href="/guru" className="tautan inline-flex min-h-11 items-center">Semua guru</Link>
@@ -104,7 +104,7 @@ export default function Beranda() {
         </div>
       </section>
 
-      <section className="wadah bagian">
+      <section className="wadah bagian muncul">
         <div className="kartu grid md:grid-cols-2">
           <div className="self-center p-8 md:p-14">
             <h2 className="judul-bagian">Coba dulu 30 menit</h2>
@@ -117,7 +117,7 @@ export default function Beranda() {
         </div>
       </section>
 
-      <section id="faq" className="wadah bagian grid scroll-mt-16 gap-10 md:grid-cols-[2fr_3fr] md:gap-14">
+      <section id="faq" className="wadah bagian muncul grid scroll-mt-16 gap-10 md:grid-cols-[2fr_3fr] md:gap-14">
         <div>
           <h2 className="judul-bagian">Sering ditanyakan</h2>
           <div className="relative mt-6 hidden aspect-4/3 overflow-hidden rounded-xl md:block">

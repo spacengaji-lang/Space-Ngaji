@@ -2,13 +2,13 @@
 
 /* Gaya gelap: kanvas onyx, kartu grafit, teks gading, satu warna aksi (kobalt). Tanpa bayangan. */
 @theme {
-  --color-kanvas: #171721;
-  --color-kartu: #1e1e2a;
-  --color-isian: #272735;
-  --color-batas: #70707d;
+  --color-kanvas: #0d1526;
+  --color-kartu: #14203a;
+  --color-isian: #1d2c4d;
+  --color-batas: #66779c;
   --color-gading: #ededf3;
   --color-abu: #c3c3cc;
-  --color-kobalt: #5266eb;
+  --color-kobalt: #1f62d0;
   --color-galat: #ffa8a8;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-judul: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
@@ -26,10 +26,26 @@
   :focus-visible { outline: 2px solid var(--color-gading); outline-offset: 3px; }
 }
 
+/* Gerakan: hanya kalau pengguna tidak mematikan animasi. */
+@media (prefers-reduced-motion: no-preference) {
+  .masuk > * { animation: naik 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .masuk > :nth-child(2) { animation-delay: 0.12s; }
+  .masuk > :nth-child(3) { animation-delay: 0.24s; }
+  .masuk > :nth-child(4) { animation-delay: 0.36s; }
+  .dekat-pelan { animation: dekat 16s ease-in-out infinite alternate; }
+  @supports (animation-timeline: view()) {
+    .muncul > * { animation: naik linear both; animation-timeline: view(); animation-range: entry 0px entry 260px; }
+  }
+  .kartu img { transition: transform 0.6s; }
+  .kartu:hover img { transform: scale(1.05); }
+}
+@keyframes naik { from { opacity: 0; translate: 0 36px; } }
+@keyframes dekat { to { scale: 1.12; } }
+
 @layer components {
   .wadah { @apply mx-auto w-full max-w-[1240px] px-5; }
   .tombol { @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 transition-colors disabled:cursor-wait disabled:opacity-60; }
-  .tombol-aksen { @apply bg-kobalt text-white hover:bg-[#4354c8]; }
+  .tombol-aksen { @apply bg-kobalt text-white hover:bg-[#1a52b0]; }
   .tombol-garis { @apply border border-gading/70 text-gading hover:bg-gading/10; }
   .tautan { @apply text-gading underline decoration-1 underline-offset-4 hover:decoration-2; }
   .judul-bagian { @apply text-[2rem] sm:text-[2.625rem]; }
