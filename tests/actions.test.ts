@@ -1,0 +1,32 @@
+import { beforeEach, expect, test, vi } from "vitest";
+import { daftarTrial } from "@/app/trial/actions";
+import { kirimKeSheet } from "@/lib/sheet";
+
+vi.mock("@/lib/sheet", () => ({ kirimKeSheet: vi.fn() }));
+const kirim = vi.mocked(kirimKeSheet);
+
+const form = (ubah: Record<string, string> = {}) => {
+  const f = new FormData();
+  const isi = { nama: "Contoh", wa: "081234567890", usia: "27", gender: "perempuan", level: "nol", waktu: "malam", catatan: "", website: "", ...ubah };
+  for (const [k, v] of Object.entries(isi)) f.set(k, v);
+  return f;
+};
+
+beforeEach(() => kirim.mockReset());
+
+test("isian salah tidak dikirim", async () => {
+  expect(await daftarTrial(form({ wa: "1" }))).toMatchObject({ status: "invalid", errors: { wa: expect.any(String) } });
+  expect(kirim).not.toHaveBeenCalled();
+});
+
+test("kolom jebakan terisi: pura-pura sukses", async () => {
+  expect(await daftarTrial(form({ website: "http://spam" }))).toEqual({ status: "sukses" });
+  expect(kirim).not.toHaveBeenCalled();
+});
+
+test("hasil kirim menentukan status", async () => {
+  kirim.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+  expect(await daftarTrial(form())).toEqual({ status: "gagal" });
+  expect(await daftarTrial(form())).toEqual({ status: "sukses" });
+  expect(kirim).toHaveBeenLastCalledWith(expect.objectContaining({ wa: "6281234567890" }));
+});
