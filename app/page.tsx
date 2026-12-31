@@ -3,6 +3,7 @@ import Link from "next/link";
 import DaftarFaq from "@/components/DaftarFaq";
 import HitungPaket from "@/components/HitungPaket";
 import KartuGuru from "@/components/KartuGuru";
+import Muncul from "@/components/Muncul";
 import PilihMulai from "@/components/PilihMulai";
 import PilihWaktu from "@/components/PilihWaktu";
 import SesiInteraktif from "@/components/SesiInteraktif";
@@ -23,6 +24,7 @@ const langkah = [
 export default function Beranda() {
   return (
     <>
+      <Muncul />
       <section className="relative -mt-[70px] grid min-h-[min(100svh,52rem)] place-items-center overflow-hidden pt-[70px] text-center">
         <Image src="/foto/hero.jpg" alt="Seorang perempuan menyapa gurunya lewat panggilan video" fill preload sizes="100vw" className="dekat-pelan object-cover object-[50%_30%]" />
         <div aria-hidden className="absolute inset-0 bg-linear-to-b from-kanvas/80 via-kanvas/65 to-kanvas" />
@@ -45,17 +47,17 @@ export default function Beranda() {
           <SesiInteraktif />
         </div>
         <div className="relative min-h-80 overflow-hidden rounded-xl">
-          <Image src="/foto/baca-pria.jpg" alt="Seorang pria membaca mushaf" fill sizes="(min-width: 768px) 600px, 100vw" className="object-cover brightness-90" />
+          <Image src="/foto/baca-pria.jpg" alt="Seorang pria membaca mushaf" fill sizes="(min-width: 768px) 600px, 100vw" className="dekat-pelan object-cover brightness-90" />
         </div>
       </section>
 
       <section className="wadah bagian muncul grid items-center gap-10 md:grid-cols-2 md:gap-14">
         <div className="relative aspect-4/5 overflow-hidden rounded-xl">
-          <Image src="/foto/belajar-kafe.jpg" alt="Seorang perempuan berkerudung duduk di meja kafe" fill sizes="(min-width: 768px) 520px, 100vw" className="object-cover" />
+          <Image src="/foto/belajar-kafe.jpg" alt="Seorang perempuan berkerudung duduk di meja kafe" fill sizes="(min-width: 768px) 520px, 100vw" className="dekat-pelan object-cover" />
         </div>
         <div>
           <h2 className="judul-bagian">Kenapa satu guru satu murid?</h2>
-          <dl className="mt-6">
+          <dl className="berurutan mt-6">
             {alasan.map((a) => (
               <div key={a.judul} className="border-t border-gading/10 py-5">
                 <dt className="text-xl font-semibold">{a.judul}</dt>
@@ -69,10 +71,10 @@ export default function Beranda() {
       <section id="cara" className="bagian muncul scroll-mt-16">
         <div className="wadah">
           <h2 className="judul-bagian">Cara mulai</h2>
-          <ol className="mt-8 grid gap-4 md:grid-cols-3">
+          <ol className="berurutan mt-8 grid gap-4 md:grid-cols-3">
             {langkah.map((l, i) => (
               <li key={l.judul} className="kartu">
-                <div className="relative aspect-4/3"><Image src={`/foto/${l.foto}.jpg`} alt="" fill sizes="(min-width: 768px) 360px, 100vw" className={`object-cover ${l.posisi}`} /></div>
+                <div className="relative aspect-4/3 overflow-hidden"><Image src={`/foto/${l.foto}.jpg`} alt="" fill sizes="(min-width: 768px) 360px, 100vw" className={`dekat-pelan object-cover ${l.posisi}`} /></div>
                 <h3 className="px-8 pt-6 text-xl">{i + 1}. {l.judul}</h3>
                 <p className="px-8 pb-8 pt-2 text-abu">{l.isi}</p>
               </li>
@@ -87,7 +89,7 @@ export default function Beranda() {
           <p className="mt-3 text-abu">Pilih seberapa sering, harganya langsung kelihatan.</p>
           <Link href="/harga" className="tautan mt-2 inline-flex min-h-11 items-center">Lihat semua paket</Link>
           <div className="relative mt-6 hidden aspect-4/3 overflow-hidden rounded-xl md:block">
-            <Image src="/foto/mushaf-kisi.jpg" alt="Sepasang tangan memegang mushaf" fill sizes="440px" className="object-cover" />
+            <Image src="/foto/mushaf-kisi.jpg" alt="Sepasang tangan memegang mushaf" fill sizes="440px" className="dekat-pelan object-cover" />
           </div>
         </div>
         <HitungPaket />
@@ -99,7 +101,7 @@ export default function Beranda() {
           <Link href="/guru" className="tautan inline-flex min-h-11 items-center">Semua guru</Link>
         </div>
         <p className="mt-2 text-abu">Profil di bawah masih contoh.</p>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
+        <div className="berurutan mt-8 grid gap-4 md:grid-cols-3">
           {guru.slice(0, 3).map((g) => <KartuGuru key={g.id} guru={g} />)}
         </div>
       </section>
@@ -111,8 +113,8 @@ export default function Beranda() {
             <p className="mt-3 max-w-md text-abu">Tanpa biaya. Lanjut atau tidak, kamu yang tentukan.</p>
             <Link href="/trial" className="tombol tombol-aksen mt-8">Daftar Trial Gratis</Link>
           </div>
-          <div className="relative order-first h-96 md:order-last md:h-[30rem]">
-            <Image src="/foto/pria-peci.jpg" alt="Seorang pria berpeci tersenyum" fill sizes="(min-width: 768px) 600px, 100vw" className="object-cover object-[50%_20%]" />
+          <div className="relative order-first h-96 overflow-hidden md:order-last md:h-[30rem]">
+            <Image src="/foto/pria-peci.jpg" alt="Seorang pria berpeci tersenyum" fill sizes="(min-width: 768px) 600px, 100vw" className="dekat-pelan object-cover object-[50%_20%]" />
           </div>
         </div>
       </section>
@@ -121,7 +123,7 @@ export default function Beranda() {
         <div>
           <h2 className="judul-bagian">Sering ditanyakan</h2>
           <div className="relative mt-6 hidden aspect-4/3 overflow-hidden rounded-xl md:block">
-            <Image src="/foto/mushaf-rak.jpg" alt="" fill sizes="430px" className="object-cover" />
+            <Image src="/foto/mushaf-rak.jpg" alt="" fill sizes="430px" className="dekat-pelan object-cover" />
           </div>
         </div>
         <DaftarFaq />
