@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { linkWa } from "@/data/kontak";
 
 const menu = [
   { href: "/", label: "Beranda" },
@@ -46,9 +45,6 @@ export default function Header() {
           ))}
         </nav>
         <div className="-mr-2 flex items-center gap-1 md:mr-0 md:gap-2">
-          <a href={linkWa("Assalamu'alaikum, saya mau bertanya soal Ngaji Space.")} className="tombol hidden min-h-11 border border-garis text-[15px] text-biru-muda hover:bg-white lg:inline-flex">
-            Chat admin
-          </a>
           <Link href="/trial" className="tombol tombol-aksen min-h-11 px-3.5 text-sm sm:px-5 sm:text-[15px]">Trial Gratis</Link>
           <button
             type="button"

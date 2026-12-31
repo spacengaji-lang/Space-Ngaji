@@ -28,7 +28,7 @@ Setiap mengubah `Code.gs`, buat versi baru lewat **Deploy > Manage deployments**
 
 Ganti data contoh di `data/`: nomor WhatsApp dan email admin (`kontak.ts`), guru (`guru.ts`), dan contoh susunan sesi di `app/page.tsx`.
 
-Foto di `public/foto/` berasal dari [Unsplash](https://unsplash.com/license) (gratis untuk komersial). Itu foto ilustrasi, bukan murid atau guru Ngaji Space; ganti dengan foto sendiri kalau sudah ada.
+Foto di `public/foto/` berasal dari [Unsplash](https://unsplash.com/license) (gratis untuk komersial). Dipilih yang berlokasi di Indonesia menurut Unsplash. Itu foto ilustrasi, bukan murid atau guru Ngaji Space; ganti dengan foto sendiri kalau sudah ada.
 
 ## Batas kiriman
 
