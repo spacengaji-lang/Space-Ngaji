@@ -22,9 +22,9 @@ export default function Header() {
   const Ikon = buka ? X : Menu;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-garis bg-krem/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-garis bg-putih/90 backdrop-blur">
       <div className="wadah flex min-h-[70px] flex-wrap items-center justify-between gap-x-2">
-        <Link href="/" className="flex items-center gap-2 font-serif text-lg sm:gap-2.5 sm:text-xl font-semibold text-hijau">
+        <Link href="/" className="flex items-center gap-2 text-lg sm:gap-2.5 sm:text-xl font-semibold text-biru">
           <Image src="/logo.svg" alt="" width={32} height={32} />
           Ngaji Space
         </Link>
@@ -39,17 +39,17 @@ export default function Header() {
               href={m.href}
               aria-current={path === m.href ? "page" : undefined}
               onClick={() => setBukaDi(null)}
-              className="flex min-h-11 items-center text-[15px] text-redup hover:text-hijau aria-[current=page]:font-semibold aria-[current=page]:text-hijau"
+              className="flex min-h-11 items-center text-[15px] text-redup hover:text-biru aria-[current=page]:font-semibold aria-[current=page]:text-biru"
             >
               {m.label}
             </Link>
           ))}
         </nav>
         <div className="-mr-2 flex items-center gap-1 md:mr-0 md:gap-2">
-          <a href={linkWa("Assalamu'alaikum, saya mau bertanya soal Ngaji Space.")} className="tombol hidden min-h-11 border border-garis text-[15px] text-hijau-muda hover:bg-white lg:inline-flex">
+          <a href={linkWa("Assalamu'alaikum, saya mau bertanya soal Ngaji Space.")} className="tombol hidden min-h-11 border border-garis text-[15px] text-biru-muda hover:bg-white lg:inline-flex">
             Chat admin
           </a>
-          <Link href="/trial" className="tombol tombol-emas min-h-11 px-3.5 text-sm sm:px-5 sm:text-[15px]">Trial Gratis</Link>
+          <Link href="/trial" className="tombol tombol-aksen min-h-11 px-3.5 text-sm sm:px-5 sm:text-[15px]">Trial Gratis</Link>
           <button
             type="button"
             className="grid size-11 cursor-pointer place-items-center md:hidden"

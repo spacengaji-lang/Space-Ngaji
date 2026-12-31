@@ -9,10 +9,10 @@ const kolom = [
 
 export default function Footer() {
   return (
-    <footer className="bg-hijau pb-24 pt-16 text-sm text-mint">
+    <footer className="bg-biru pb-24 pt-16 text-sm text-langit">
       <div className="wadah grid gap-10 md:grid-cols-[2fr_1fr_1fr_1.3fr]">
         <div>
-          <p className="flex items-center gap-2.5 font-serif text-xl font-semibold text-white">
+          <p className="flex items-center gap-2.5 text-xl font-semibold text-white">
             <Image src="/logo.svg" alt="" width={32} height={32} />
             Ngaji Space
           </p>
@@ -36,7 +36,7 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <p className="wadah mt-12 border-t border-white/10 pt-6 text-mint/80">© 2026 Ngaji Space.</p>
+      <p className="wadah mt-12 border-t border-white/10 pt-6 text-langit/80">© 2026 Ngaji Space.</p>
     </footer>
   );
 }

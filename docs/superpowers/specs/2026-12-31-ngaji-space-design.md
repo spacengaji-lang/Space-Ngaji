@@ -88,6 +88,8 @@ Trial adalah satu sesi 30 menit **(usulan)**.
 
 **Revisi setelah website dilihat pemilik:** tampilan mengikuti gaya halaman les ngaji online ngajiku.com (hero berfoto, judul serif, tombol bulat, batas gelombang, kartu berfoto). Logo, teks, foto, dan angkanya tidak disalin. Tombol menempel di bawah diganti tombol "Chat kami"; tombol Trial Gratis selalu ada di header.
 
+**Revisi kedua (permintaan pemilik):** font Poppins tebal sedang (500), warna biru dan putih menggantikan hijau dan krem, batas bagian berupa lengkung landai.
+
 ## Teknis
 
 - Next.js (App Router), TypeScript, Tailwind CSS.

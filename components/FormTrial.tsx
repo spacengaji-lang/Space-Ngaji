@@ -29,7 +29,7 @@ function Pilihan({ nama, judul, opsi, errors }: { nama: "gender" | "level" | "wa
       <legend className="font-semibold">{judul}</legend>
       <div className="mt-2 flex flex-wrap gap-2">
         {opsi.map(([nilai, label]) => (
-          <label key={nilai} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-redup/50 bg-white px-4 has-checked:border-hijau has-checked:bg-hijau has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-hijau">
+          <label key={nilai} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-redup/50 bg-white px-4 has-checked:border-biru has-checked:bg-biru has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-biru">
             <input type="radio" name={nama} value={nilai} className="sr-only" />
             {label}
           </label>
@@ -86,7 +86,7 @@ export default function FormTrial() {
 
   if (hasil?.status === "sukses") {
     return (
-      <div ref={sukses} tabIndex={-1} role="status" className="rounded-xl border-2 border-hijau p-6">
+      <div ref={sukses} tabIndex={-1} role="status" className="rounded-xl border-2 border-biru p-6">
         <h2 className="text-xl font-bold">Pendaftaran terkirim.</h2>
         <p className="mt-2 text-redup">Admin akan menghubungi kamu lewat WhatsApp untuk menyepakati jadwal Trial Gratis.</p>
       </div>
@@ -138,7 +138,7 @@ export default function FormTrial() {
       {hasil?.status === "invalid" && <p role="alert" className="sr-only">Ada isian yang perlu diperbaiki.</p>}
 
       <div>
-        <button type="submit" disabled={!siap || mengirim} className="tombol tombol-hijau w-full">
+        <button type="submit" disabled={!siap || mengirim} className="tombol tombol-biru w-full">
           {mengirim ? "Mengirim..." : "Daftar Trial Gratis"}
         </button>
         <noscript>

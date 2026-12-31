@@ -31,7 +31,7 @@ const untukSiapa = [
 const langkah = [
   { foto: "buka-ponsel", judul: "Daftar Trial Gratis", isi: "Isi nama, nomor WhatsApp, dan waktu yang cocok." },
   { foto: "sapa-laptop", judul: "Admin menghubungi", isi: "Jadwal disepakati bersama, lalu guru disiapkan." },
-  { foto: "mushaf-tangan", judul: "Mulai ngaji", isi: "Ikuti sesi 30 menit. Kalau cocok, pilih paketnya." },
+  { foto: "mushaf-sajadah", judul: "Mulai ngaji", isi: "Ikuti sesi 30 menit. Kalau cocok, pilih paketnya." },
 ];
 
 const termurah = Math.min(...paket.map(perSesi));
@@ -56,40 +56,40 @@ function FotoSamping({ nama, alt, className = "" }: { nama: string; alt: string;
 export default function Beranda() {
   return (
     <>
-      <section className="latar-gelap relative overflow-hidden bg-hijau text-white">
+      <section className="latar-gelap relative overflow-hidden bg-biru text-white">
         <div className="relative h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[68%]">
           <Image src="/foto/hero.jpg" alt="Seorang perempuan menyapa gurunya lewat panggilan video" fill preload sizes="(min-width: 1024px) 68vw, 100vw" className="object-cover object-[35%_center]" />
-          <div className="absolute inset-0 bg-linear-to-t from-hijau to-transparent to-50% lg:bg-linear-to-r lg:to-70%" />
-          <div className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-linear-to-t from-hijau via-hijau/80 to-transparent lg:block" />
+          <div className="absolute inset-0 bg-linear-to-t from-biru to-transparent to-50% lg:bg-linear-to-r lg:to-70%" />
+          <div className="absolute inset-x-0 bottom-0 hidden h-1/2 bg-linear-to-t from-biru via-biru/80 to-transparent lg:block" />
         </div>
         <div className="wadah relative pb-20 lg:pt-28">
-          <p className="label-atas text-emas!">Ngaji online privat</p>
-          <h1 className="mt-4 max-w-2xl text-4xl sm:text-[3.5rem]">
-            Ngaji online privat, <em className="text-emas">30&nbsp;menit di sela sibukmu.</em>
+          <p className="label-atas text-terang!">Ngaji online privat</p>
+          <h1 className="mt-4 max-w-3xl text-[2rem] sm:text-5xl">
+            Ngaji online privat, <span className="block text-terang">30&nbsp;menit di sela sibukmu.</span>
           </h1>
-          <p className="mt-5 max-w-lg text-lg text-mint">
+          <p className="mt-5 max-w-lg text-lg text-langit">
             Belajar membaca Al-Qur&apos;an dari rumah bersama guru yang menyimak bacaanmu langsung, dari nol atau untuk melancarkan.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/trial" className="tombol tombol-emas sm:min-w-60">Coba Trial Gratis</Link>
+            <Link href="/trial" className="tombol tombol-terang sm:min-w-60">Coba Trial Gratis</Link>
             <a href={linkWa("Assalamu'alaikum, saya mau bertanya soal Ngaji Space.")} className="tombol tombol-garis sm:min-w-48">Chat admin</a>
           </div>
           <p className="mt-4 font-bold">
-            Mulai {formatRupiah(termurah)} per sesi lewat <Link href="/harga" className="text-persik underline underline-offset-4">paket bulanan</Link>.
+            Mulai {formatRupiah(termurah)} per sesi lewat <Link href="/harga" className="text-es underline underline-offset-4">paket bulanan</Link>.
           </p>
           <ul className="mt-14 grid gap-5 border-t border-white/20 pt-8 sm:grid-cols-2 lg:grid-cols-4">
             {keunggulan.map((k) => (
               <li key={k.judul} className="flex items-center gap-3">
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/12"><k.Ikon aria-hidden className="size-5" /></span>
-                <span><span className="block text-[15px] font-bold leading-tight">{k.judul}</span><span className="text-[13px] text-mint">{k.isi}</span></span>
+                <span><span className="block text-[15px] font-bold leading-tight">{k.judul}</span><span className="text-[13px] text-langit">{k.isi}</span></span>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="relative grid bg-krem md:grid-cols-2">
-        <Gelombang className="text-krem" />
+      <section className="relative grid bg-putih md:grid-cols-2">
+        <Gelombang className="text-white" />
         <div className="px-5 py-20 sm:py-28 md:pr-11 md:pl-[max(1.25rem,calc(50vw-538px))]">
           <Judul label="Kenalan dulu" judul="Apa itu ngaji online di Ngaji Space?" />
           <p className="mt-5">Kelas privat lewat panggilan video: satu guru mendampingi satu murid. Guru mendengar bacaanmu, membetulkan makhraj dan panjang pendek saat itu juga, lalu memberi contoh.</p>
@@ -99,15 +99,15 @@ export default function Beranda() {
         <FotoSamping nama="baca-pria" alt="Seorang pria membaca mushaf" />
       </section>
 
-      <section className="relative grid bg-mint md:grid-cols-2">
-        <Gelombang className="text-mint" />
+      <section className="relative grid bg-langit md:grid-cols-2">
+        <Gelombang className="text-langit" />
         <FotoSamping nama="belajar-laptop" alt="Seorang perempuan belajar di depan laptop" className="order-last md:order-first" />
         <div className="px-5 py-20 sm:py-28 md:pl-11 md:pr-[max(1.25rem,calc(50vw-538px))]">
           <Judul label="Kenapa privat" judul="Kenapa satu guru satu murid?" />
           <ul className="mt-8 space-y-7">
             {alasan.map((a) => (
               <li key={a.judul} className="flex gap-4">
-                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white text-hijau-muda"><a.Ikon aria-hidden className="size-5" /></span>
+                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white text-biru-muda"><a.Ikon aria-hidden className="size-5" /></span>
                 <div><h3 className="text-xl">{a.judul}</h3><p className="mt-1">{a.isi}</p></div>
               </li>
             ))}
@@ -115,8 +115,8 @@ export default function Beranda() {
         </div>
       </section>
 
-      <section id="untuk-siapa" className="bagian scroll-mt-16 bg-persik">
-        <Gelombang className="text-persik" />
+      <section id="untuk-siapa" className="bagian scroll-mt-16 bg-es">
+        <Gelombang className="text-es" />
         <div className="wadah">
           <Judul label="Untuk siapa" judul="Untuk dewasa 19–40 tahun" />
           <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -130,15 +130,15 @@ export default function Beranda() {
         </div>
       </section>
 
-      <section id="cara" className="bagian scroll-mt-16 bg-krem">
-        <Gelombang className="text-krem" />
+      <section id="cara" className="bagian scroll-mt-16 bg-putih">
+        <Gelombang className="text-white" />
         <div className="wadah">
           <Judul label="Cara mulai" judul="Mulai ngaji dalam 3 langkah" />
           <ol className="mt-10 grid gap-5 md:grid-cols-3">
             {langkah.map((l, i) => (
               <li key={l.judul} className="kartu">
                 <div className="relative aspect-4/3"><Image src={`/foto/${l.foto}.jpg`} alt="" fill sizes="(min-width: 768px) 360px, 100vw" className="object-cover" /></div>
-                <span className="relative -mt-6 ml-4 grid size-12 place-items-center rounded-xl bg-hijau-muda text-lg font-bold text-white shadow-kartu">{i + 1}</span>
+                <span className="relative -mt-6 ml-4 grid size-12 place-items-center rounded-xl bg-biru-muda text-lg font-bold text-white shadow-kartu">{i + 1}</span>
                 <div className="px-5 pb-6 pt-3"><h3 className="text-xl">{l.judul}</h3><p className="mt-1 text-[15px] text-redup">{l.isi}</p></div>
               </li>
             ))}
@@ -146,24 +146,24 @@ export default function Beranda() {
         </div>
       </section>
 
-      <section className="bagian bg-mint">
-        <Gelombang className="text-mint" />
+      <section className="bagian bg-langit">
+        <Gelombang className="text-langit" />
         <div className="wadah">
           <Judul label="Pilih kelas" judul="Satuan atau Bulanan" />
           <p className="mt-4 text-redup">Dua-duanya privat, 30 menit per sesi.</p>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {[
-              { nama: "Satuan", foto: "mushaf-sajadah", judul: "Belajar sesekali, tanpa paket", harga: formatRupiah(paket[0].harga), isi: "Per sesi 30 menit.", gaya: "tombol-garis" },
-              { nama: "Bulanan", foto: "baca-pria", judul: "Rutin 4, 8, atau 12 sesi", harga: `mulai ${formatRupiah(termurah)}`, isi: `Per sesi. ${aturanSisaSesi}`, gaya: "tombol-emas" },
+              { nama: "Satuan", foto: "mushaf-kisi", judul: "Belajar sesekali, tanpa paket", harga: formatRupiah(paket[0].harga), isi: "Per sesi 30 menit.", gaya: "tombol-garis" },
+              { nama: "Bulanan", foto: "baca-pria", judul: "Rutin 4, 8, atau 12 sesi", harga: `mulai ${formatRupiah(termurah)}`, isi: `Per sesi. ${aturanSisaSesi}`, gaya: "tombol-terang" },
             ].map((k) => (
-              <article key={k.nama} className="latar-gelap relative flex min-h-[31rem] flex-col justify-end overflow-hidden rounded-[22px] bg-hijau p-7 text-white">
+              <article key={k.nama} className="latar-gelap relative flex min-h-[31rem] flex-col justify-end overflow-hidden rounded-[22px] bg-biru p-7 text-white">
                 <Image src={`/foto/${k.foto}.jpg`} alt="" fill sizes="(min-width: 768px) 540px, 100vw" className="object-cover" />
-                <div className="absolute inset-0 bg-linear-to-t from-hijau from-40% to-transparent to-75%" />
+                <div className="absolute inset-0 bg-linear-to-t from-biru from-40% to-transparent to-75%" />
                 <div className="relative">
-                  <p className="font-bold text-persik">{k.nama}</p>
+                  <p className="font-bold text-es">{k.nama}</p>
                   <h3 className="mt-1 text-2xl">{k.judul}</h3>
-                  <p className="mt-2 font-serif text-4xl">{k.harga}</p>
-                  <p className="mt-2 text-[15px] text-mint">{k.isi}</p>
+                  <p className="mt-2 text-4xl">{k.harga}</p>
+                  <p className="mt-2 text-[15px] text-langit">{k.isi}</p>
                   <Link href="/harga" className={`tombol ${k.gaya} mt-8 w-full`}>Lihat harga {k.nama.toLowerCase()}</Link>
                 </div>
               </article>
@@ -172,14 +172,14 @@ export default function Beranda() {
         </div>
       </section>
 
-      <section className="relative grid bg-persik md:grid-cols-2">
-        <Gelombang className="text-persik" />
+      <section className="relative grid bg-es md:grid-cols-2">
+        <Gelombang className="text-es" />
         <div className="px-5 py-20 sm:py-28 md:pr-11 md:pl-[max(1.25rem,calc(50vw-538px))]">
           <Judul label="Biaya" judul="Harga les ngaji" />
-          <ul className="mt-8 border-t border-hijau/15">
+          <ul className="mt-8 border-t border-biru/15">
             {paket.map((p) => (
-              <li key={p.id} className="flex items-center justify-between gap-4 border-b border-hijau/15 py-4">
-                <span className="font-serif text-xl">{p.sesi} sesi</span>
+              <li key={p.id} className="flex items-center justify-between gap-4 border-b border-biru/15 py-4">
+                <span className="text-xl">{p.sesi} sesi</span>
                 <span className="text-right">
                   <span className="block text-lg font-bold tabular-nums">{formatRupiah(p.harga)}</span>
                   <span className="text-sm text-redup">{p.bulanan ? `per bulan · ${formatRupiah(perSesi(p))}/sesi` : "sekali bayar"}</span>
@@ -189,36 +189,36 @@ export default function Beranda() {
           </ul>
           <p className="mt-6">{aturanSisaSesi} <Link href="/harga" className="tautan">Rincian harga</Link></p>
         </div>
-        <FotoSamping nama="mushaf-tasbih" alt="Mushaf terbuka dengan tasbih di atas kain hijau" />
+        <FotoSamping nama="mushaf-kisi" alt="Sepasang tangan memegang mushaf" />
       </section>
 
-      <section className="bagian bg-krem">
-        <Gelombang className="text-krem" />
+      <section className="bagian bg-putih">
+        <Gelombang className="text-white" />
         <div className="wadah">
           <Judul label="Pengajar" judul="Guru ngaji kami" />
           <p className="mt-4 text-redup">Profil di bawah masih contoh.</p>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {guru.slice(0, 3).map((g) => <KartuGuru key={g.id} guru={g} />)}
           </div>
-          <Link href="/guru" className="tombol mt-8 min-h-12 border border-garis bg-white text-hijau-muda hover:border-hijau-muda">Semua guru</Link>
+          <Link href="/guru" className="tombol mt-8 min-h-12 border border-garis bg-white text-biru-muda hover:border-biru-muda">Semua guru</Link>
         </div>
       </section>
 
-      <section className="latar-gelap bagian bg-hijau text-white">
-        <Gelombang className="text-hijau" />
+      <section className="latar-gelap bagian bg-biru text-white">
+        <Gelombang className="text-biru" />
         <Image src="/foto/sapa-laptop.jpg" alt="" fill sizes="100vw" className="object-cover object-[center_25%] opacity-70" />
-        <div className="absolute inset-0 bg-linear-to-r from-hijau from-35% to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-biru from-35% to-transparent" />
         <div className="wadah relative">
           <div className="max-w-md">
             <h2 className="text-3xl sm:text-4xl">Coba dulu 30 menit</h2>
-            <p className="mt-4 text-mint">Sebelum memilih paket, rasakan dulu satu sesi bersama guru. Tanpa biaya, lanjut atau tidak kamu yang tentukan.</p>
-            <Link href="/trial" className="tombol tombol-emas mt-7">Daftar Trial Gratis</Link>
+            <p className="mt-4 text-langit">Sebelum memilih paket, rasakan dulu satu sesi bersama guru. Tanpa biaya, lanjut atau tidak kamu yang tentukan.</p>
+            <Link href="/trial" className="tombol tombol-terang mt-7">Daftar Trial Gratis</Link>
           </div>
         </div>
       </section>
 
-      <section id="faq" className="bagian scroll-mt-16 bg-mint">
-        <Gelombang className="text-mint" />
+      <section id="faq" className="bagian scroll-mt-16 bg-langit">
+        <Gelombang className="text-langit" />
         <div className="wadah">
           <Judul label="FAQ" judul="Pertanyaan umum" />
           <div className="mt-8 grid gap-7 md:grid-cols-[2fr_3fr]">

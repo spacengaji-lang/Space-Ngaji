@@ -22,7 +22,7 @@ export default function DaftarGuru() {
             type="button"
             aria-pressed={filter === p.nilai}
             onClick={() => setFilter(p.nilai)}
-            className="min-h-11 cursor-pointer rounded-full border border-garis bg-white px-5 font-semibold transition-colors hover:border-hijau aria-pressed:border-hijau aria-pressed:bg-hijau aria-pressed:text-white"
+            className="min-h-11 cursor-pointer rounded-full border border-garis bg-white px-5 font-semibold transition-colors hover:border-biru aria-pressed:border-biru aria-pressed:bg-biru aria-pressed:text-white"
           >
             {p.label}
           </button>
