@@ -32,7 +32,7 @@ export default function Beranda() {
           <Image src="/foto/hero.jpg" alt="Seorang perempuan berkerudung tersenyum sambil memegang buku" fill preload sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
         </div>
         <div className="self-center px-5 py-12 lg:pr-14 lg:pl-[max(1.25rem,calc(50vw-538px))]">
-          <h1 className="text-[2.25rem] text-biru sm:text-5xl">Belajar ngaji lagi, 30 menit sekali duduk.</h1>
+          <h1 className="text-[2.25rem] text-biru sm:text-5xl">Belajar ngaji lagi, 30&nbsp;menit sekali duduk.</h1>
           <p className="mt-5 max-w-md text-lg text-redup">Kelas online satu guru satu murid untuk dewasa. Buat yang mulai dari nol maupun yang mau melancarkan.</p>
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7">
             <Link href="/trial" className="tombol tombol-biru">Coba Trial Gratis</Link>
