@@ -21,7 +21,8 @@ export default function Muncul() {
     document.querySelectorAll<HTMLElement>(".muncul > *, .berurutan > *").forEach((el) => {
       if (el.classList.contains("berurutan")) return; // anak-anaknya yang muncul satu per satu
       if (el.parentElement?.classList.contains("berurutan")) {
-        el.style.transitionDelay = `${[...el.parentElement.children].indexOf(el) % 4 * 160}ms`;
+        const jeda = `${([...el.parentElement.children].indexOf(el) % 4) * 160}ms`;
+        el.style.transitionDelay = `${jeda}, ${jeda}, 0s, 0s, 0s`;
       }
       el.classList.add("tunggu");
       amati.observe(el);

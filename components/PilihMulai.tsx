@@ -44,8 +44,8 @@ export default function PilihMulai() {
           </button>
         ))}
       </div>
-      <div id="panel-mulai" role="tabpanel" aria-labelledby={`tab-${p.id}`} className="mt-6 grid items-center gap-8 rounded-xl bg-kartu p-5 md:grid-cols-2 md:gap-10 md:p-8">
-        <div className="relative aspect-4/3 overflow-hidden rounded-lg">
+      <div id="panel-mulai" role="tabpanel" aria-labelledby={`tab-${p.id}`} className="mt-6 grid items-center gap-8 angkat-kartu rounded-xl bg-kartu p-5 md:grid-cols-2 md:gap-10 md:p-8">
+        <div className="kartu relative aspect-4/3 overflow-hidden rounded-lg">
           <Image key={p.foto} src={`/foto/${p.foto}.jpg`} alt="" fill sizes="(min-width: 768px) 520px, 100vw" className="dekat-pelan object-cover transition-opacity duration-500 starting:opacity-0" />
         </div>
         <div>

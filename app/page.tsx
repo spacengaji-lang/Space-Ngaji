@@ -40,11 +40,11 @@ export default function Beranda() {
       </section>
 
       <section className="wadah bagian muncul grid gap-4 md:grid-cols-2">
-        <div className="kartu p-6 sm:p-8">
+        <div className="kartu angkat-kartu p-6 sm:p-8">
           <h2 className="mb-8 text-[2rem]">30 menit itu isinya apa?</h2>
           <SesiInteraktif />
         </div>
-        <div className="relative min-h-80 overflow-hidden rounded-xl">
+        <div className="kartu angkat-kartu relative min-h-80">
           <Image src="/foto/baca-pria.jpg" alt="Seorang pria membaca mushaf" fill sizes="(min-width: 768px) 600px, 100vw" className="dekat-pelan object-cover" />
         </div>
       </section>
@@ -71,7 +71,7 @@ export default function Beranda() {
           <h2 className="judul-bagian">Cara mulai</h2>
           <ol className="berurutan mt-8 grid gap-4 md:grid-cols-3">
             {langkah.map((l, i) => (
-              <li key={l.judul} className="kartu">
+              <li key={l.judul} className="kartu angkat-kartu">
                 <div className="relative aspect-4/3 overflow-hidden"><Image src={`/foto/${l.foto}.jpg`} alt="" fill sizes="(min-width: 768px) 360px, 100vw" className={`dekat-pelan object-cover ${l.posisi}`} /></div>
                 <h3 className="px-8 pt-6 text-xl">{i + 1}. {l.judul}</h3>
                 <p className="px-8 pb-8 pt-2 text-redup">{l.isi}</p>
