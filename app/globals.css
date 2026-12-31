@@ -53,6 +53,7 @@
 }
 @keyframes geser { from { opacity: 0; translate: 0 16px; } }
 @keyframes tumbuh { from { opacity: 0; scale: 0.4 1; } }
+@keyframes goyang { 25% { rotate: -18deg; } 60% { rotate: 12deg; } }
 @keyframes naik { from { opacity: 0; translate: 0 36px; } }
 @keyframes dekat { to { scale: 1.08; } }
 
