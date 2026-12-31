@@ -3,6 +3,7 @@
 import { startTransition, useEffect, useRef, useState } from "react";
 import { daftarTrial, type HasilTrial } from "@/app/trial/actions";
 import { linkWa } from "@/data/kontak";
+import { bacaPrefill } from "@/lib/saran";
 import type { Errors } from "@/lib/validasi";
 
 const kotak = "mt-1 block min-h-12 w-full rounded-xl border border-redup/50 bg-white px-3 text-base aria-[invalid=true]:border-galat";
@@ -47,7 +48,14 @@ export default function FormTrial() {
   const kirimanId = useRef(""); // sama untuk setiap percobaan ulang, agar Sheet tidak menulis baris dobel
   // Sebelum JavaScript siap, tombol nonaktif: kiriman bawaan browser akan hilang dan menaruh data di URL.
   const [siap, setSiap] = useState(false);
-  useEffect(() => setSiap(true), []);
+  useEffect(() => {
+    setSiap(true);
+    // Pilihan dari beranda (misalnya ?waktu=malam) langsung tercentang.
+    for (const [nama, nilai] of Object.entries(bacaPrefill(window.location.search))) {
+      const radio = form.current?.querySelector<HTMLInputElement>(`input[name="${nama}"][value="${nilai}"]`);
+      if (radio) radio.checked = true;
+    }
+  }, []);
   const form = useRef<HTMLFormElement>(null);
   const sukses = useRef<HTMLDivElement>(null);
   const peringatan = useRef<HTMLParagraphElement>(null);

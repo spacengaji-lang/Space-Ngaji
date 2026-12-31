@@ -17,7 +17,8 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   body { background: var(--color-putih); color: var(--color-tinta); line-height: 1.7; font-weight: 500; }
   h1, h2, h3 { font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
   p { text-wrap: pretty; }
@@ -27,14 +28,13 @@
 
 @layer components {
   .wadah { @apply mx-auto w-full max-w-[1116px] px-5 sm:px-5; }
-  .tombol { @apply inline-flex min-h-13 cursor-pointer items-center justify-center gap-2 rounded-full px-7 font-semibold transition-colors disabled:cursor-wait disabled:opacity-60; }
+  .tombol { @apply inline-flex min-h-13 cursor-pointer items-center justify-center gap-2 rounded-lg px-7 font-semibold transition-colors disabled:cursor-wait disabled:opacity-60; }
   .tombol-aksen { @apply bg-biru-muda text-white hover:bg-biru; }
   .tombol-terang { @apply bg-white text-biru hover:bg-langit; }
   .tombol-biru { @apply bg-biru text-white hover:bg-biru-muda; }
   .tombol-garis { @apply border border-white/50 text-white hover:bg-white/10; }
   .tautan { @apply font-semibold text-biru-muda underline decoration-1 underline-offset-4 hover:decoration-2; }
-  .label-atas { @apply text-xs font-bold uppercase tracking-[0.12em] text-label; }
-  .judul-bagian { @apply mt-3 text-3xl sm:text-[2.625rem]; }
-  .kartu { @apply overflow-hidden rounded-[20px] bg-white shadow-kartu; }
+  .judul-bagian { @apply text-3xl text-biru sm:text-4xl; }
+  .kartu { @apply overflow-hidden rounded-lg border border-garis bg-white; }
   .bagian { @apply relative py-20 sm:py-28; }
 }
