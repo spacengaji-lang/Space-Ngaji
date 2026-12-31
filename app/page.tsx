@@ -30,7 +30,7 @@ const untukSiapa = [
 
 const langkah = [
   { foto: "buka-ponsel", judul: "Daftar Trial Gratis", isi: "Isi nama, nomor WhatsApp, dan waktu yang cocok." },
-  { foto: "sapa-laptop", judul: "Admin menghubungi", isi: "Jadwal disepakati bersama, lalu guru disiapkan." },
+  { foto: "admin-laptop", posisi: "object-[50%_65%]", judul: "Admin menghubungi", isi: "Jadwal disepakati bersama, lalu guru disiapkan." },
   { foto: "mushaf-sajadah", judul: "Mulai ngaji", isi: "Ikuti sesi 30 menit. Kalau cocok, pilih paketnya." },
 ];
 
@@ -101,7 +101,7 @@ export default function Beranda() {
 
       <section className="relative grid bg-langit md:grid-cols-2">
         <Gelombang className="text-langit" />
-        <FotoSamping nama="belajar-laptop" alt="Seorang perempuan belajar di depan laptop" className="order-last md:order-first" />
+        <FotoSamping nama="belajar-kafe" alt="Seorang perempuan berkerudung duduk di meja kafe" className="order-last md:order-first" />
         <div className="px-5 py-20 sm:py-28 md:pl-11 md:pr-[max(1.25rem,calc(50vw-538px))]">
           <Judul label="Kenapa privat" judul="Kenapa satu guru satu murid?" />
           <ul className="mt-8 space-y-7">
@@ -137,7 +137,7 @@ export default function Beranda() {
           <ol className="mt-10 grid gap-5 md:grid-cols-3">
             {langkah.map((l, i) => (
               <li key={l.judul} className="kartu">
-                <div className="relative aspect-4/3"><Image src={`/foto/${l.foto}.jpg`} alt="" fill sizes="(min-width: 768px) 360px, 100vw" className="object-cover" /></div>
+                <div className="relative aspect-4/3"><Image src={`/foto/${l.foto}.jpg`} alt="" fill sizes="(min-width: 768px) 360px, 100vw" className={`object-cover ${l.posisi ?? ""}`} /></div>
                 <span className="relative -mt-6 ml-4 grid size-12 place-items-center rounded-xl bg-biru-muda text-lg font-bold text-white shadow-kartu">{i + 1}</span>
                 <div className="px-5 pb-6 pt-3"><h3 className="text-xl">{l.judul}</h3><p className="mt-1 text-[15px] text-redup">{l.isi}</p></div>
               </li>
@@ -206,8 +206,10 @@ export default function Beranda() {
 
       <section className="latar-gelap bagian bg-biru text-white">
         <Gelombang className="text-biru" />
-        <Image src="/foto/sapa-laptop.jpg" alt="" fill sizes="100vw" className="object-cover object-[center_25%] opacity-70" />
-        <div className="absolute inset-0 bg-linear-to-r from-biru from-35% to-transparent" />
+        <div className="relative mb-10 h-96 md:absolute md:inset-y-0 md:right-0 md:mb-0 md:h-auto md:w-1/2">
+          <Image src="/foto/pria-peci.jpg" alt="Seorang pria berpeci tersenyum" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-[50%_20%]" />
+          <div className="absolute inset-0 hidden bg-linear-to-r from-biru to-transparent to-30% md:block" />
+        </div>
         <div className="wadah relative">
           <div className="max-w-md">
             <h2 className="text-3xl sm:text-4xl">Coba dulu 30 menit</h2>
