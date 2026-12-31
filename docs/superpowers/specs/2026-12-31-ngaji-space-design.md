@@ -116,3 +116,5 @@ Susunan komponen, jenis huruf, kalimat konten, isi data contoh, dan pustaka tes.
 Menggantikan gaya biru-putih dan Poppins. Kanvas #0d1526, kartu #14203a, teks #ededf3, satu warna aksi biru #1f62d0, kontrol berbentuk pil, tanpa bayangan. Font Inter (isi) dan Archivo lebar (judul). Foto tetap. Beranda interaktif: pilih waktu di hero, tab level, isi sesi, hitung paket. Gerakan: hero masuk bertahap, foto hero mendekat pelan, bagian muncul saat digulir.
 
 Dasar diganti terang (permintaan pengguna): kanvas putih, kartu #f2f6fc, teks #13203b, biru #1f62d0.
+
+Revisi: hero kembali foto penuh berlapis biru tua; semua halaman dibuka banner gelap; harga berupa empat kartu paket (8 sesi ditandai "Disarankan"); kartu guru tanpa foto mushaf berulang; gerakan di semua halaman.

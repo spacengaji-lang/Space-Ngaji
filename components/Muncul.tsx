@@ -1,9 +1,11 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 // Isi tiap bagian naik dan muncul saat digulir ke layar. Tanpa JavaScript semuanya tetap tampil.
 export default function Muncul() {
+  const path = usePathname();
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const amati = new IntersectionObserver(
@@ -19,12 +21,12 @@ export default function Muncul() {
     document.querySelectorAll<HTMLElement>(".muncul > *, .berurutan > *").forEach((el) => {
       if (el.classList.contains("berurutan")) return; // anak-anaknya yang muncul satu per satu
       if (el.parentElement?.classList.contains("berurutan")) {
-        el.style.transitionDelay = `${[...el.parentElement.children].indexOf(el) * 180}ms`;
+        el.style.transitionDelay = `${[...el.parentElement.children].indexOf(el) % 4 * 160}ms`;
       }
       el.classList.add("tunggu");
       amati.observe(el);
     });
     return () => amati.disconnect();
-  }, []);
+  }, [path]);
   return null;
 }

@@ -10,6 +10,8 @@
   --color-redup: #47566f;
   --color-kobalt: #1f62d0;
   --color-galat: #a32d1e;
+  --color-malam: #0b1a38;
+  --shadow-kartu: 0 24px 48px -28px rgb(11 26 56 / 0.35);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-judul: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-weight-medium: 420;
@@ -24,14 +26,17 @@
   h1, h2, h3 { font-family: var(--font-judul); font-stretch: 112%; font-weight: 480; line-height: 1.15; letter-spacing: 0.01em; text-wrap: balance; }
   p { text-wrap: pretty; }
   :focus-visible { outline: 2px solid var(--color-tinta); outline-offset: 3px; }
+  .latar-gelap :focus-visible, header[data-bening="true"] :focus-visible { outline-color: #ffffff; }
 }
 
 /* Gerakan: hanya kalau pengguna tidak mematikan animasi. */
 @media (prefers-reduced-motion: no-preference) {
-  .masuk > * { animation: naik 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .masuk > * { animation: naik 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
   .masuk > :nth-child(2) { animation-delay: 0.25s; }
   .masuk > :nth-child(3) { animation-delay: 0.5s; }
   .masuk > :nth-child(4) { animation-delay: 0.75s; }
+  .masuk > :nth-child(5) { animation-delay: 1s; }
+  .masuk > :nth-child(6) { animation-delay: 1.25s; }
   .dekat-pelan { animation: dekat 32s ease-in-out infinite alternate; }
   .tunggu { opacity: 0; translate: 0 64px; }
   .tunggu.tampil { opacity: 1; translate: 0; transition: opacity 0.9s, translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
@@ -47,6 +52,8 @@
   .tautan { @apply text-tinta underline decoration-1 underline-offset-4 hover:decoration-2; }
   .judul-bagian { @apply text-[2rem] sm:text-[2.625rem]; }
   .kartu { @apply overflow-hidden rounded-xl bg-kartu; }
+  .pola { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' fill='none' stroke='white' stroke-opacity='0.09'%3E%3Cpath d='M12 12h24v24H12zM24 7l17 17-17 17L7 24z'/%3E%3C/svg%3E"); }
+  .angkat { @apply transition-[transform,box-shadow] duration-300 hover:shadow-kartu hover:[transform:translateY(-6px)]; }
   .bagian { @apply relative py-18; }
   .pil-pilihan { @apply min-h-11 cursor-pointer rounded-full border border-tinta/25 px-4 transition-colors hover:border-tinta aria-pressed:border-kobalt aria-pressed:bg-kobalt aria-pressed:text-white; }
 }

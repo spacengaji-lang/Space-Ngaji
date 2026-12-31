@@ -3,7 +3,6 @@ import Link from "next/link";
 import DaftarFaq from "@/components/DaftarFaq";
 import HitungPaket from "@/components/HitungPaket";
 import KartuGuru from "@/components/KartuGuru";
-import Muncul from "@/components/Muncul";
 import PilihMulai from "@/components/PilihMulai";
 import PilihWaktu from "@/components/PilihWaktu";
 import SesiInteraktif from "@/components/SesiInteraktif";
@@ -24,16 +23,14 @@ const langkah = [
 export default function Beranda() {
   return (
     <>
-      <Muncul />
-      <section className="wadah grid items-center gap-8 py-6 lg:min-h-[calc(100svh-70px)] lg:grid-cols-[1.1fr_1fr] lg:gap-12">
-        <div className="masuk order-2 lg:order-1">
-          <h1 className="text-[2.625rem] font-[530] sm:text-[3.5rem]">Belajar ngaji lagi, cukup 30&nbsp;menit.</h1>
-          <p className="mt-5 max-w-lg text-lg text-redup">Kelas online satu guru satu murid untuk dewasa, dari nol atau untuk melancarkan.</p>
-          <div className="mt-8"><PilihWaktu /></div>
-          <Link href="#harga" className="tautan mt-2 inline-flex min-h-11 items-center">Hitung biayanya</Link>
-        </div>
-        <div className="relative order-1 h-56 overflow-hidden rounded-xl sm:h-96 lg:order-2 lg:h-[34rem]">
-          <Image src="/foto/hero.jpg" alt="Seorang perempuan menyapa gurunya lewat panggilan video" fill preload sizes="(min-width: 1024px) 560px, 100vw" className="dekat-pelan object-cover object-[35%_center]" />
+      <section className="latar-gelap relative -mt-[70px] flex min-h-[min(100svh,48rem)] items-end overflow-hidden bg-malam pt-[70px] text-white lg:items-center">
+        <Image src="/foto/hero.jpg" alt="Seorang perempuan menyapa gurunya lewat panggilan video" fill preload sizes="100vw" className="dekat-pelan object-cover object-[68%_30%]" />
+        <div aria-hidden className="absolute inset-0 bg-linear-to-t from-malam via-malam/70 to-malam/30 lg:bg-linear-to-r lg:from-malam/95 lg:via-malam/70 lg:to-malam/5" />
+        <div className="wadah masuk relative py-12">
+          <h1 className="max-w-2xl text-[2.625rem] font-[530] sm:text-[4rem]">Belajar ngaji lagi, cukup 30&nbsp;menit.</h1>
+          <p className="mt-5 max-w-lg text-lg text-white/85">Kelas online satu guru satu murid untuk dewasa, dari nol atau untuk melancarkan.</p>
+          <div className="mt-9"><PilihWaktu /></div>
+          <Link href="#harga" className="mt-2 inline-flex min-h-11 items-center underline underline-offset-4 hover:decoration-2">Hitung biayanya</Link>
         </div>
       </section>
 
@@ -103,7 +100,7 @@ export default function Beranda() {
         </div>
         <p className="mt-2 text-redup">Profil di bawah masih contoh.</p>
         <div className="berurutan mt-8 grid gap-4 md:grid-cols-3">
-          {guru.slice(0, 3).map((g) => <KartuGuru key={g.id} guru={g} />)}
+          {guru.slice(0, 3).map((g) => <div key={g.id}><KartuGuru guru={g} /></div>)}
         </div>
       </section>
 

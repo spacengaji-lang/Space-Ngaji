@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Archivo, Inter } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import Muncul from "@/components/Muncul";
 import TombolChat from "@/components/TombolChat";
 import "./globals.css";
 
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="isi">{children}</main>
         <Footer />
+        <Muncul />
         <TombolChat />
       </body>
     </html>

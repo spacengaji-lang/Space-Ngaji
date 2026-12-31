@@ -14,8 +14,8 @@ export default function PilihWaktu() {
   const [pilih, setPilih] = useState<(typeof waktu)[number] | null>(null);
   return (
     <div className="max-w-xl">
-      <p id="tanya-waktu" className="text-sm text-redup">Biasanya sempat kapan?</p>
-      <div className="mt-3 flex flex-col items-stretch gap-3 rounded-3xl border border-tinta/25 p-2 sm:flex-row sm:items-center sm:justify-between sm:rounded-full">
+      <p id="tanya-waktu" className="text-sm text-white/80">Biasanya sempat kapan?</p>
+      <div className="mt-3 flex flex-col items-stretch gap-3 rounded-3xl bg-white p-2 text-tinta shadow-kartu sm:flex-row sm:items-center sm:justify-between sm:rounded-full">
         <div role="group" aria-labelledby="tanya-waktu" className="grid grid-cols-4 gap-1 sm:flex">
           {waktu.map((w) => (
             <button
@@ -23,7 +23,7 @@ export default function PilihWaktu() {
               type="button"
               aria-pressed={pilih?.[0] === w[0]}
               onClick={() => setPilih(w)}
-              className="min-h-11 cursor-pointer rounded-full px-2 transition-colors hover:bg-tinta/10 aria-pressed:bg-tinta aria-pressed:text-kanvas sm:px-3.5"
+              className="min-h-11 cursor-pointer rounded-full px-2 transition-colors hover:bg-tinta/10 focus-visible:!outline-tinta aria-pressed:bg-malam aria-pressed:text-white sm:px-3.5"
             >
               {w[1]}
             </button>
@@ -33,7 +33,7 @@ export default function PilihWaktu() {
           Coba Trial Gratis
         </Link>
       </div>
-      <p aria-live="polite" className="mt-3 text-sm text-redup">{pilih ? `Sip, ${pilih[2]}. Pilihanmu sudah terisi di form.` : "Pilih satu, nanti terisi di form."}</p>
+      <p aria-live="polite" className="mt-3 text-sm text-white/80">{pilih ? `Sip, ${pilih[2]}. Pilihanmu sudah terisi di form.` : "Pilih satu, nanti terisi di form."}</p>
     </div>
   );
 }

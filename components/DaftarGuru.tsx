@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import KartuGuru from "@/components/KartuGuru";
+import Muncul from "@/components/Muncul";
 import { guru, type Gender } from "@/data/guru";
 import { filterGuru } from "@/lib/guru";
 
@@ -28,9 +29,11 @@ export default function DaftarGuru() {
           </button>
         ))}
       </div>
-      <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {filterGuru(guru, filter).map((g) => <KartuGuru key={g.id} guru={g} />)}
+      <div key={filter} className="berurutan mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {filterGuru(guru, filter).map((g) => <div key={g.id}><KartuGuru guru={g} /></div>)}
       </div>
+      {/* kartu baru setelah disaring juga muncul saat digulir */}
+      <Muncul key={`muncul-${filter}`} />
     </>
   );
 }
