@@ -13,8 +13,9 @@ const menu = [
 
 export default function Header() {
   const path = usePathname();
-  // Menyimpan halaman tempat menu dibuka, jadi menu tertutup sendiri saat pindah halaman.
+  // Menyimpan halaman tempat menu dibuka, lalu dilupakan begitu pindah halaman (termasuk tombol Back).
   const [bukaDi, setBukaDi] = useState<string | null>(null);
+  if (bukaDi !== null && bukaDi !== path) setBukaDi(null);
   const buka = bukaDi === path;
 
   return (

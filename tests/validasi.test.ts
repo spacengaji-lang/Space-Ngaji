@@ -31,3 +31,7 @@ test("form kosong menandai semua isian wajib", () => {
   expect(h.ok).toBe(false);
   if (!h.ok) expect(Object.keys(h.errors)).toEqual(["nama", "wa", "usia", "gender", "level", "waktu"]);
 });
+
+test("pesan usia menyebut batasnya", () => {
+  expect(validasiTrial({ ...sah, usia: "4" })).toMatchObject({ errors: { usia: "Isi usia dengan angka, 5 sampai 100." } });
+});

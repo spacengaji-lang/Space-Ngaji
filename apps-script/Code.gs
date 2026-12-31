@@ -25,8 +25,7 @@ function doPost(e) {
       sheet = buku.insertSheet("Trial");
       sheet.appendRow(JUDUL);
     }
-    // Tanda petik di depan nomor menjaga Sheet tidak mengubahnya jadi angka.
-    sheet.appendRow([new Date(), aman(d.nama), "'" + d.wa, d.usia, aman(d.gender), aman(d.level), aman(d.waktu), aman(d.catatan)]);
+    sheet.appendRow([new Date(), aman(d.nama), aman(d.wa), d.usia, aman(d.gender), aman(d.level), aman(d.waktu), aman(d.catatan)]);
     if (isi.id) cache.put(isi.id, sidik, 21600);
   } finally {
     kunci.releaseLock();
@@ -34,10 +33,10 @@ function doPost(e) {
   return balas(true);
 }
 
-// Teks yang mirip rumus disimpan sebagai teks biasa.
+// Tanda petik di depan membuat Sheet menyimpannya sebagai teks: bukan rumus, angka, atau tanggal.
 function aman(v) {
   var s = String(v == null ? "" : v);
-  return /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+  return s ? "'" + s : "";
 }
 
 function balas(ok) {

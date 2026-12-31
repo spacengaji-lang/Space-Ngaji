@@ -36,7 +36,7 @@ export function validasiTrial(
 
   const usiaTeks = teks(input.usia);
   const usia = /^\d{1,3}$/.test(usiaTeks) ? Number(usiaTeks) : NaN;
-  if (!(usia >= 5 && usia <= 100)) errors.usia = "Isi usia dengan angka.";
+  if (!(usia >= 5 && usia <= 100)) errors.usia = "Isi usia dengan angka, 5 sampai 100.";
 
   const gender = salahSatu(input.gender, ["laki-laki", "perempuan"] as const);
   if (!gender) errors.gender = "Pilih salah satu.";

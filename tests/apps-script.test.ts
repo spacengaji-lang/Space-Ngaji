@@ -41,7 +41,7 @@ test("kiriman sah menjadi satu baris", () => {
   const { baris, kirim } = muat();
   expect(kirim(JSON.stringify({ secret: "rahasia", data }))).toEqual({ ok: true });
   expect(baris).toHaveLength(1);
-  expect(baris[0].slice(1)).toEqual(["Contoh", "'6281234567890", 27, "perempuan", "nol", "malam", ""]);
+  expect(baris[0].slice(1)).toEqual(["'Contoh", "'6281234567890", 27, "'perempuan", "'nol", "'malam", ""]);
   expect(Object.prototype.toString.call(baris[0][0])).toBe("[object Date]");
 });
 
@@ -67,4 +67,10 @@ test("kiriman yang diulang tidak menambah baris, kecuali isinya berubah", () => 
   expect(baris).toHaveLength(1);
   kirim(JSON.stringify({ secret: "rahasia", id: "abc12345", data: { ...data, waktu: "pagi" } }));
   expect(baris).toHaveLength(2);
+});
+
+test("catatan berupa angka atau tanggal tidak diubah Sheet", () => {
+  const { baris, kirim } = muat();
+  kirim(JSON.stringify({ secret: "rahasia", data: { ...data, nama: "10/12", catatan: "08123456789" } }));
+  expect([baris[0][1], baris[0][7]]).toEqual(["'10/12", "'08123456789"]);
 });

@@ -5,6 +5,10 @@ import { kirimKeSheet } from "@/lib/sheet";
 vi.mock("@/lib/sheet", () => ({ kirimKeSheet: vi.fn() }));
 const kirim = vi.mocked(kirimKeSheet);
 
+let alamat = "1.1.1.1";
+let nomor = 0;
+vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-forwarded-for": alamat }) }));
+
 const form = (ubah: Record<string, string> = {}) => {
   const f = new FormData();
   const isi = { nama: "Contoh", wa: "081234567890", usia: "27", gender: "perempuan", level: "nol", waktu: "malam", catatan: "", website: "", ...ubah };
@@ -12,7 +16,10 @@ const form = (ubah: Record<string, string> = {}) => {
   return f;
 };
 
-beforeEach(() => kirim.mockReset());
+beforeEach(() => {
+  kirim.mockReset();
+  alamat = `10.0.0.${++nomor}`;
+});
 
 test("isian salah tidak dikirim", async () => {
   expect(await daftarTrial(form({ wa: "1" }))).toMatchObject({ status: "invalid", errors: { wa: expect.any(String) } });
@@ -37,4 +44,11 @@ test("id kiriman diteruskan ke Sheet, id aneh dibuang", async () => {
   expect(kirim).toHaveBeenLastCalledWith(expect.anything(), { id: "abc12345" });
   await daftarTrial(form({ kirimanId: "<x>" }));
   expect(kirim).toHaveBeenLastCalledWith(expect.anything(), { id: undefined });
+});
+
+test("kiriman keenam dari alamat yang sama dibatasi", async () => {
+  kirim.mockResolvedValue(true);
+  for (let i = 0; i < 5; i++) expect(await daftarTrial(form())).toEqual({ status: "sukses" });
+  expect(await daftarTrial(form())).toEqual({ status: "dibatasi" });
+  expect(kirim).toHaveBeenCalledTimes(5);
 });

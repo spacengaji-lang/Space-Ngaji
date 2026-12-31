@@ -13,18 +13,24 @@ function Galat({ id, pesan }: { id: keyof Errors; pesan?: string }) {
 
 const atribut = (nama: keyof Errors, errors: Errors) => ({
   name: nama,
+  "aria-required": nama === "catatan" ? undefined : true,
   "aria-invalid": errors[nama] ? true : undefined,
   "aria-describedby": errors[nama] ? `galat-${nama}` : undefined,
 });
 
 function Pilihan({ nama, judul, opsi, errors }: { nama: "gender" | "level" | "waktu"; judul: string; opsi: [string, string][]; errors: Errors }) {
   return (
-    <fieldset {...{ "aria-describedby": errors[nama] ? `galat-${nama}` : undefined }}>
+    <fieldset
+      role="radiogroup"
+      aria-required="true"
+      aria-invalid={errors[nama] ? true : undefined}
+      aria-describedby={errors[nama] ? `galat-${nama}` : undefined}
+    >
       <legend className="font-semibold">{judul}</legend>
       <div className="mt-2 flex flex-wrap gap-2">
         {opsi.map(([nilai, label]) => (
           <label key={nilai} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-redup/50 bg-white px-4 has-checked:border-hijau has-checked:bg-hijau has-checked:text-krem has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-hijau">
-            <input type="radio" name={nama} value={nilai} aria-invalid={errors[nama] ? true : undefined} className="sr-only" />
+            <input type="radio" name={nama} value={nilai} className="sr-only" />
             {label}
           </label>
         ))}
@@ -44,11 +50,16 @@ export default function FormTrial() {
   useEffect(() => setSiap(true), []);
   const form = useRef<HTMLFormElement>(null);
   const sukses = useRef<HTMLDivElement>(null);
+  const peringatan = useRef<HTMLParagraphElement>(null);
   const errors = hasil?.status === "invalid" ? hasil.errors : {};
 
   useEffect(() => {
     if (hasil?.status === "sukses") sukses.current?.focus();
-    if (hasil?.status === "invalid") form.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
+    if (hasil?.status === "gagal" || hasil?.status === "dibatasi") peringatan.current?.focus();
+    if (hasil?.status === "invalid") {
+      const salah = form.current?.querySelector<HTMLElement>("[aria-invalid=true]");
+      (salah?.matches("fieldset") ? salah.querySelector("input") : salah)?.focus();
+    }
   }, [hasil]);
 
   // onSubmit, bukan <form action>: React mengosongkan form setelah action sehingga isian hilang saat galat.
@@ -57,6 +68,7 @@ export default function FormTrial() {
     if (terkunci.current) return;
     terkunci.current = true;
     setMengirim(true);
+    setHasil(null); // pesan lama tidak ikut tampil selama mencoba lagi
     const data = new FormData(e.currentTarget);
     kirimanId.current ||= `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
     data.set("kirimanId", kirimanId.current);
@@ -111,11 +123,16 @@ export default function FormTrial() {
       </div>
 
       {hasil?.status === "gagal" && (
-        <p role="alert" className="rounded-md border border-galat p-4 text-galat">
+        <p ref={peringatan} tabIndex={-1} role="alert" className="rounded-md border border-galat p-4 text-galat">
           Pendaftaran belum terkirim. Coba lagi, atau{" "}
           <a className="font-semibold underline" href={linkWa("Assalamu'alaikum, saya mau daftar Trial Gratis Ngaji Space.")}>
             hubungi admin lewat WhatsApp
           </a>.
+        </p>
+      )}
+      {hasil?.status === "dibatasi" && (
+        <p ref={peringatan} tabIndex={-1} role="alert" className="rounded-md border border-galat p-4 text-galat">
+          Terlalu banyak percobaan. Tunggu sekitar 10 menit, lalu coba lagi.
         </p>
       )}
       {hasil?.status === "invalid" && <p role="alert" className="sr-only">Ada isian yang perlu diperbaiki.</p>}

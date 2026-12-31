@@ -16,7 +16,7 @@ export default function TabelPaket({ denganTombol = false }: { denganTombol?: bo
         <li key={p.id} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 border-b border-garis py-4 sm:grid-cols-[1.4fr_1fr_8rem]">
           <div>
             <p className="text-lg font-bold">
-              {p.sesi} sesi{p.bulanan && <span className="font-normal text-redup"> per bulan</span>}
+              {p.nama} <span className="font-normal text-redup">· {p.sesi} sesi</span>
             </p>
             <p className="text-sm text-redup">{keterangan[p.sesi]}</p>
           </div>
@@ -27,7 +27,7 @@ export default function TabelPaket({ denganTombol = false }: { denganTombol?: bo
           {denganTombol && (
             <Link
               href="/trial"
-              aria-label={`Coba Trial Gratis: ${p.sesi} sesi${p.bulanan ? " per bulan" : ""}`}
+              aria-label={`Coba Trial Gratis: ${p.nama} ${p.sesi} sesi`}
               className="tautan order-last col-span-full mt-1 inline-flex min-h-11 items-center justify-self-start"
             >
               Coba Trial Gratis

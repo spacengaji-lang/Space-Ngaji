@@ -1,3 +1,4 @@
+import "server-only";
 import type { DataTrial } from "@/lib/validasi";
 
 type Opsi = { env?: Record<string, string | undefined>; fetchFn?: typeof fetch; id?: string };

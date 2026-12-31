@@ -1,9 +1,11 @@
 "use server";
 
+import { headers } from "next/headers";
+import { bolehKirim } from "@/lib/batas";
 import { kirimKeSheet } from "@/lib/sheet";
 import { validasiTrial, type Errors } from "@/lib/validasi";
 
-export type HasilTrial = { status: "sukses" } | { status: "invalid"; errors: Errors } | { status: "gagal" };
+export type HasilTrial = { status: "sukses" } | { status: "invalid"; errors: Errors } | { status: "gagal" } | { status: "dibatasi" };
 
 export async function daftarTrial(form: FormData): Promise<HasilTrial> {
   // Kolom jebakan: manusia tidak melihatnya, bot cenderung mengisinya.
@@ -11,6 +13,10 @@ export async function daftarTrial(form: FormData): Promise<HasilTrial> {
 
   const hasil = validasiTrial(Object.fromEntries(form));
   if (!hasil.ok) return { status: "invalid", errors: hasil.errors };
+
+  // Alamat dari header hanya bisa dipercaya di belakang proxy (misalnya Vercel).
+  const alamat = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "tak-dikenal";
+  if (!bolehKirim(alamat)) return { status: "dibatasi" };
 
   const kirimanId = String(form.get("kirimanId") ?? "");
   const id = /^[a-z0-9-]{8,64}$/.test(kirimanId) ? kirimanId : undefined;
