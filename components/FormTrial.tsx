@@ -1,0 +1,125 @@
+"use client";
+
+import { startTransition, useEffect, useRef, useState } from "react";
+import { daftarTrial, type HasilTrial } from "@/app/trial/actions";
+import { linkWa } from "@/data/kontak";
+import type { Errors } from "@/lib/validasi";
+
+const kotak = "mt-1 block min-h-12 w-full rounded-md border border-redup/50 bg-white px-3 text-base aria-[invalid=true]:border-galat";
+
+function Galat({ id, pesan }: { id: keyof Errors; pesan?: string }) {
+  return pesan ? <p id={`galat-${id}`} className="mt-1 text-sm font-semibold text-galat">{pesan}</p> : null;
+}
+
+const atribut = (nama: keyof Errors, errors: Errors) => ({
+  name: nama,
+  "aria-invalid": errors[nama] ? true : undefined,
+  "aria-describedby": errors[nama] ? `galat-${nama}` : undefined,
+});
+
+function Pilihan({ nama, judul, opsi, errors }: { nama: "gender" | "level" | "waktu"; judul: string; opsi: [string, string][]; errors: Errors }) {
+  return (
+    <fieldset {...{ "aria-describedby": errors[nama] ? `galat-${nama}` : undefined }}>
+      <legend className="font-semibold">{judul}</legend>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {opsi.map(([nilai, label]) => (
+          <label key={nilai} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-redup/50 bg-white px-4 has-checked:border-hijau has-checked:bg-hijau has-checked:text-krem has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-hijau">
+            <input type="radio" name={nama} value={nilai} aria-invalid={errors[nama] ? true : undefined} className="sr-only" />
+            {label}
+          </label>
+        ))}
+      </div>
+      <Galat id={nama} pesan={errors[nama]} />
+    </fieldset>
+  );
+}
+
+export default function FormTrial() {
+  const [hasil, setHasil] = useState<HasilTrial | null>(null);
+  const [mengirim, setMengirim] = useState(false);
+  const terkunci = useRef(false); // menahan klik ganda sebelum tombol sempat nonaktif
+  const form = useRef<HTMLFormElement>(null);
+  const sukses = useRef<HTMLDivElement>(null);
+  const errors = hasil?.status === "invalid" ? hasil.errors : {};
+
+  useEffect(() => {
+    if (hasil?.status === "sukses") sukses.current?.focus();
+    if (hasil?.status === "invalid") form.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
+  }, [hasil]);
+
+  // onSubmit, bukan <form action>: React mengosongkan form setelah action sehingga isian hilang saat galat.
+  function kirim(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (terkunci.current) return;
+    terkunci.current = true;
+    setMengirim(true);
+    const data = new FormData(e.currentTarget);
+    startTransition(async () => {
+      try {
+        setHasil(await daftarTrial(data));
+      } catch {
+        setHasil({ status: "gagal" });
+      } finally {
+        terkunci.current = false;
+        setMengirim(false);
+      }
+    });
+  }
+
+  if (hasil?.status === "sukses") {
+    return (
+      <div ref={sukses} tabIndex={-1} role="status" className="rounded-md border-2 border-hijau p-6">
+        <h2 className="text-xl font-bold">Pendaftaran terkirim.</h2>
+        <p className="mt-2 text-redup">Admin akan menghubungi kamu lewat WhatsApp untuk menyepakati jadwal Trial Gratis.</p>
+      </div>
+    );
+  }
+
+  return (
+    <form ref={form} onSubmit={kirim} noValidate className="space-y-6">
+      <div>
+        <label htmlFor="nama" className="font-semibold">Nama</label>
+        <input id="nama" autoComplete="name" maxLength={60} className={kotak} {...atribut("nama", errors)} />
+        <Galat id="nama" pesan={errors.nama} />
+      </div>
+      <div>
+        <label htmlFor="wa" className="font-semibold">Nomor WhatsApp</label>
+        <input id="wa" type="tel" inputMode="tel" autoComplete="tel" placeholder="081234567890" className={kotak} {...atribut("wa", errors)} />
+        <Galat id="wa" pesan={errors.wa} />
+      </div>
+      <div>
+        <label htmlFor="usia" className="font-semibold">Usia</label>
+        <input id="usia" inputMode="numeric" maxLength={3} className={`${kotak} max-w-28`} {...atribut("usia", errors)} />
+        <Galat id="usia" pesan={errors.usia} />
+      </div>
+      <Pilihan nama="gender" judul="Jenis kelamin" errors={errors} opsi={[["laki-laki", "Laki-laki"], ["perempuan", "Perempuan"]]} />
+      <Pilihan nama="level" judul="Kemampuan sekarang" errors={errors} opsi={[["nol", "Mulai dari nol"], ["lancar", "Sudah bisa, mau lancar"]]} />
+      <Pilihan nama="waktu" judul="Waktu yang cocok" errors={errors} opsi={[["pagi", "Pagi"], ["siang", "Siang"], ["sore", "Sore"], ["malam", "Malam"]]} />
+      <div>
+        <label htmlFor="catatan" className="font-semibold">Catatan <span className="font-normal text-redup">(opsional)</span></label>
+        <textarea id="catatan" rows={3} maxLength={500} className={`${kotak} py-2`} {...atribut("catatan", errors)} />
+        <Galat id="catatan" pesan={errors.catatan} />
+      </div>
+      <div aria-hidden className="hidden">
+        <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
+      </div>
+
+      {hasil?.status === "gagal" && (
+        <p role="alert" className="rounded-md border border-galat p-4 text-galat">
+          Pendaftaran belum terkirim. Coba lagi, atau{" "}
+          <a className="font-semibold underline" href={linkWa("Assalamu'alaikum, saya mau daftar Trial Gratis Ngaji Space.")}>
+            hubungi admin lewat WhatsApp
+          </a>.
+        </p>
+      )}
+      {hasil?.status === "invalid" && <p role="alert" className="sr-only">Ada isian yang perlu diperbaiki.</p>}
+
+      <div>
+        <button type="submit" disabled={mengirim} className="tombol w-full">
+          {mengirim ? "Mengirim..." : "Daftar Trial Gratis"}
+        </button>
+        <p className="mt-3 text-sm text-redup">Data kamu hanya dipakai untuk menghubungi soal Trial Gratis.</p>
+      </div>
+    </form>
+  );
+}

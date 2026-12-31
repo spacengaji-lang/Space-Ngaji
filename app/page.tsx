@@ -28,7 +28,7 @@ export default function Beranda() {
     <>
       <section className="wadah grid gap-10 py-10 sm:py-16 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
         <div>
-          <h1 className="text-4xl font-extrabold sm:text-6xl">Ngaji 30 menit, di sela kesibukanmu.</h1>
+          <h1 className="text-4xl font-extrabold sm:text-6xl lg:text-[3.5rem]">Ngaji 30&nbsp;menit, di sela kesibukanmu.</h1>
           <p className="mt-5 max-w-lg text-lg text-redup">
             Kelas privat online satu guru satu murid untuk dewasa. Buat yang mulai dari nol, juga yang mau melancarkan bacaan.
           </p>
