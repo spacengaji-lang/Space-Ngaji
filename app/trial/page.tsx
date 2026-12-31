@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import FormTrial from "@/components/FormTrial";
+import Gelombang from "@/components/Gelombang";
+import KepalaHalaman from "@/components/KepalaHalaman";
 
 export const metadata: Metadata = { title: "Daftar Trial Gratis" };
 
 export default function Trial() {
   return (
-    <div className="wadah grid gap-10 py-10 sm:py-16 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-      <div>
-        <h1 className="judul-halaman">Daftar Trial Gratis</h1>
-        <p className="mt-4 text-redup">Satu sesi privat 30 menit tanpa biaya. Isi data di bawah, admin yang akan menghubungi kamu.</p>
+    <>
+      <KepalaHalaman label="Coba dulu 30 menit" judul="Daftar Trial Gratis">
+        Satu sesi privat 30 menit tanpa biaya. Isi data di bawah, admin yang akan menghubungi kamu.
+      </KepalaHalaman>
+      <div className="bagian bg-krem pt-8!">
+        <Gelombang className="text-krem" />
+        <div className="wadah max-w-2xl"><div className="kartu p-6 sm:p-9"><FormTrial /></div></div>
       </div>
-      <FormTrial />
-    </div>
+    </>
   );
 }

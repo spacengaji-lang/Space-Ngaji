@@ -5,7 +5,7 @@ import { daftarTrial, type HasilTrial } from "@/app/trial/actions";
 import { linkWa } from "@/data/kontak";
 import type { Errors } from "@/lib/validasi";
 
-const kotak = "mt-1 block min-h-12 w-full rounded-md border border-redup/50 bg-white px-3 text-base aria-[invalid=true]:border-galat";
+const kotak = "mt-1 block min-h-12 w-full rounded-xl border border-redup/50 bg-white px-3 text-base aria-[invalid=true]:border-galat";
 
 function Galat({ id, pesan }: { id: keyof Errors; pesan?: string }) {
   return pesan ? <p id={`galat-${id}`} className="mt-1 text-sm font-semibold text-galat">{pesan}</p> : null;
@@ -29,7 +29,7 @@ function Pilihan({ nama, judul, opsi, errors }: { nama: "gender" | "level" | "wa
       <legend className="font-semibold">{judul}</legend>
       <div className="mt-2 flex flex-wrap gap-2">
         {opsi.map(([nilai, label]) => (
-          <label key={nilai} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-redup/50 bg-white px-4 has-checked:border-hijau has-checked:bg-hijau has-checked:text-krem has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-hijau">
+          <label key={nilai} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-redup/50 bg-white px-4 has-checked:border-hijau has-checked:bg-hijau has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-hijau">
             <input type="radio" name={nama} value={nilai} className="sr-only" />
             {label}
           </label>
@@ -86,7 +86,7 @@ export default function FormTrial() {
 
   if (hasil?.status === "sukses") {
     return (
-      <div ref={sukses} tabIndex={-1} role="status" className="rounded-md border-2 border-hijau p-6">
+      <div ref={sukses} tabIndex={-1} role="status" className="rounded-xl border-2 border-hijau p-6">
         <h2 className="text-xl font-bold">Pendaftaran terkirim.</h2>
         <p className="mt-2 text-redup">Admin akan menghubungi kamu lewat WhatsApp untuk menyepakati jadwal Trial Gratis.</p>
       </div>
@@ -123,7 +123,7 @@ export default function FormTrial() {
       </div>
 
       {hasil?.status === "gagal" && (
-        <p ref={peringatan} tabIndex={-1} role="alert" className="rounded-md border border-galat p-4 text-galat">
+        <p ref={peringatan} tabIndex={-1} role="alert" className="rounded-xl border border-galat p-4 text-galat">
           Pendaftaran belum terkirim. Coba lagi, atau{" "}
           <a className="font-semibold underline" href={linkWa("Assalamu'alaikum, saya mau daftar Trial Gratis Ngaji Space.")}>
             hubungi admin lewat WhatsApp
@@ -131,14 +131,14 @@ export default function FormTrial() {
         </p>
       )}
       {hasil?.status === "dibatasi" && (
-        <p ref={peringatan} tabIndex={-1} role="alert" className="rounded-md border border-galat p-4 text-galat">
+        <p ref={peringatan} tabIndex={-1} role="alert" className="rounded-xl border border-galat p-4 text-galat">
           Terlalu banyak percobaan. Tunggu sekitar 10 menit, lalu coba lagi.
         </p>
       )}
       {hasil?.status === "invalid" && <p role="alert" className="sr-only">Ada isian yang perlu diperbaiki.</p>}
 
       <div>
-        <button type="submit" disabled={!siap || mengirim} className="tombol w-full">
+        <button type="submit" disabled={!siap || mengirim} className="tombol tombol-hijau w-full">
           {mengirim ? "Mengirim..." : "Daftar Trial Gratis"}
         </button>
         <noscript>

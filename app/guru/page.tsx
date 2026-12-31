@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import DaftarGuru from "@/components/DaftarGuru";
+import Gelombang from "@/components/Gelombang";
+import KepalaHalaman from "@/components/KepalaHalaman";
 
 export const metadata: Metadata = { title: "Profil Guru" };
 
 export default function ProfilGuru() {
   return (
-    <div className="wadah py-10 sm:py-16">
-      <h1 className="judul-halaman">Profil Guru</h1>
-      <p className="mt-4 max-w-xl text-redup">
+    <>
+      <KepalaHalaman label="Pengajar" judul="Profil Guru">
         Murid laki-laki belajar dengan ustadz, murid perempuan dengan ustadzah. Data guru masih contoh.
-      </p>
-      <div className="mt-8"><DaftarGuru /></div>
-    </div>
+      </KepalaHalaman>
+      <div className="bagian bg-krem pt-8!">
+        <Gelombang className="text-krem" />
+        <div className="wadah"><DaftarGuru /></div>
+      </div>
+    </>
   );
 }

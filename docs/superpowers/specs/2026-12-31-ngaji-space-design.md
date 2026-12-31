@@ -86,6 +86,8 @@ Trial adalah satu sesi 30 menit **(usulan)**.
 - Di HP ada tombol "Trial Gratis" yang menempel di bawah, kecuali di halaman trial.
 - Logo berupa tulisan "Ngaji Space" dulu.
 
+**Revisi setelah website dilihat pemilik:** tampilan mengikuti gaya halaman les ngaji online ngajiku.com (hero berfoto, judul serif, tombol bulat, batas gelombang, kartu berfoto). Logo, teks, foto, dan angkanya tidak disalin. Tombol menempel di bawah diganti tombol "Chat kami"; tombol Trial Gratis selalu ada di header.
+
 ## Teknis
 
 - Next.js (App Router), TypeScript, Tailwind CSS.

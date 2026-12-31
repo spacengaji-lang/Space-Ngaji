@@ -28,6 +28,8 @@ Setiap mengubah `Code.gs`, buat versi baru lewat **Deploy > Manage deployments**
 
 Ganti data contoh di `data/`: nomor WhatsApp dan email admin (`kontak.ts`), guru (`guru.ts`), dan contoh susunan sesi di `app/page.tsx`.
 
+Foto di `public/foto/` berasal dari [Unsplash](https://unsplash.com/license) (gratis untuk komersial). Itu foto ilustrasi, bukan murid atau guru Ngaji Space; ganti dengan foto sendiri kalau sudah ada.
+
 ## Batas kiriman
 
 Satu alamat IP maksimal 5 pendaftaran per 10 menit, dihitung di memori server. Ini andal di belakang proxy seperti Vercel; di hosting lain header alamatnya bisa dipalsukan.
