@@ -22,13 +22,13 @@ export default function DaftarGuru() {
             type="button"
             aria-pressed={filter === p.nilai}
             onClick={() => setFilter(p.nilai)}
-            className="min-h-11 cursor-pointer rounded-lg border border-garis bg-white px-5 font-semibold transition-colors hover:border-biru aria-pressed:border-biru aria-pressed:bg-biru aria-pressed:text-white"
+            className="min-h-11 cursor-pointer rounded-full border border-garis bg-white px-5 font-semibold transition-colors hover:border-biru aria-pressed:border-biru aria-pressed:bg-biru aria-pressed:text-white"
           >
             {p.label}
           </button>
         ))}
       </div>
-      <div className="mt-8 grid gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {filterGuru(guru, filter).map((g) => <KartuGuru key={g.id} guru={g} />)}
       </div>
     </>

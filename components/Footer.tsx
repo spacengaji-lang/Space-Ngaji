@@ -9,7 +9,7 @@ const kolom = [
 
 export default function Footer() {
   return (
-    <footer className="mt-20 bg-biru pb-24 pt-16 text-sm text-langit">
+    <footer className="bg-biru pb-24 pt-16 text-sm text-langit">
       <div className="wadah grid gap-10 md:grid-cols-[2fr_1fr_1fr_1.3fr]">
         <div>
           <p className="flex items-center gap-2.5 text-xl font-semibold text-white">

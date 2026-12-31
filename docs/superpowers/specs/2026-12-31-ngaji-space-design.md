@@ -90,8 +90,6 @@ Trial adalah satu sesi 30 menit **(usulan)**.
 
 **Revisi kedua (permintaan pemilik):** font Poppins tebal sedang (500), warna biru dan putih menggantikan hijau dan krem, batas bagian berupa lengkung landai.
 
-**Revisi ketiga (\"masih kerasa AI\"):** tanpa label kecil di atas judul, kotak ikon, kartu berbayang, lengkung pemisah, dan gradasi di foto. Foto orang Indonesia (menurut lokasi di Unsplash).
-
 ## Teknis
 
 - Next.js (App Router), TypeScript, Tailwind CSS.
