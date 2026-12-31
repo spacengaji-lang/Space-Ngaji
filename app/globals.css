@@ -37,10 +37,22 @@
   .masuk > :nth-child(4) { animation-delay: 0.75s; }
   .masuk > :nth-child(5) { animation-delay: 1s; }
   .masuk > :nth-child(6) { animation-delay: 1.25s; }
+  /* Teks yang berubah karena dipilih ikut bergerak masuk, baris demi baris. */
+  .berganti > * { animation: geser 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .berganti > :nth-child(2) { animation-delay: 0.1s; }
+  .berganti > :nth-child(3) { animation-delay: 0.2s; }
+  /* Bilah 5-20-5: tumbuh berurutan saat muncul, membesar saat dipilih. */
+  .tampil .bilah > * { animation: tumbuh 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .tampil .bilah > :nth-child(2) { animation-delay: 0.2s; }
+  .tampil .bilah > :nth-child(3) { animation-delay: 0.4s; }
+  .bilah > [aria-pressed="true"] { scale: 1 1.14; }
+  .bilah > :hover { translate: 0 -4px; }
   .dekat-pelan { animation: dekat 32s ease-in-out infinite alternate; }
   .tunggu { opacity: 0; translate: 0 64px; }
   .tunggu.tampil { opacity: 1; translate: 0; transition: opacity 0.9s, translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.3s, box-shadow 0.3s, border-color 0.3s; }
 }
+@keyframes geser { from { opacity: 0; translate: 0 16px; } }
+@keyframes tumbuh { from { opacity: 0; scale: 0.4 1; } }
 @keyframes naik { from { opacity: 0; translate: 0 36px; } }
 @keyframes dekat { to { scale: 1.08; } }
 

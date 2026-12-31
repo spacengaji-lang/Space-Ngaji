@@ -28,12 +28,14 @@ export default function HitungPaket() {
         ))}
       </div>
       <div aria-live="polite" className="mt-7 border-t border-tinta/10 pt-6">
+        <div key={n} className="berganti">
         <p className="text-redup">{p.nama}, {p.sesi} sesi{p.bulanan && " per bulan"}</p>
         <p className="mt-1 font-judul text-[2.625rem] font-semibold tabular-nums">{formatRupiah(p.harga)}</p>
         <p className="mt-1 text-sm text-redup">
           {formatRupiah(perSesi(p))} per sesi 30 menit
           {hemat(p) > 0 && <span className="text-tinta"> · hemat {formatRupiah(hemat(p))} dari beli satuan</span>}
         </p>
+        </div>
       </div>
       <Link href="/trial" className="tombol tombol-garis mt-6 w-full">Coba Trial Gratis dulu</Link>
       {p.bulanan && <p className="mt-3 text-sm text-redup">{aturanSisaSesi}</p>}

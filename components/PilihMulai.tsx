@@ -48,10 +48,10 @@ export default function PilihMulai() {
         <div className="kartu relative aspect-4/3 overflow-hidden rounded-lg">
           <Image key={p.foto} src={`/foto/${p.foto}.jpg`} alt="" fill sizes="(min-width: 768px) 520px, 100vw" className="dekat-pelan object-cover transition-opacity duration-500 starting:opacity-0" />
         </div>
-        <div>
+        <div key={p.id} className="berganti">
           <h3 className="text-2xl sm:text-[2rem]">{p.judul}</h3>
           <p className="mt-3 text-redup">{p.isi}</p>
-          <Link href={p.level ? `/trial?level=${p.level}` : "/trial"} className="tombol tombol-garis mt-6">Coba Trial Gratis</Link>
+          <div className="mt-6"><Link href={p.level ? `/trial?level=${p.level}` : "/trial"} className="tombol tombol-garis">Coba Trial Gratis</Link></div>
         </div>
       </div>
     </div>

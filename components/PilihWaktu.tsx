@@ -33,7 +33,9 @@ export default function PilihWaktu() {
           Coba Trial Gratis
         </Link>
       </div>
-      <p aria-live="polite" className="mt-3 text-sm text-white/80">{pilih ? `Sip, ${pilih[2]}. Pilihanmu sudah terisi di form.` : "Pilih satu, nanti terisi di form."}</p>
+      <div aria-live="polite" className="mt-3 text-sm text-white/80">
+        <div key={pilih?.[0] ?? "kosong"} className="berganti"><p>{pilih ? `Sip, ${pilih[2]}. Pilihanmu sudah terisi di form.` : "Pilih satu, nanti terisi di form."}</p></div>
+      </div>
     </div>
   );
 }

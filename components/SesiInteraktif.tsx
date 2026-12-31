@@ -13,7 +13,7 @@ export default function SesiInteraktif() {
   const b = bagian[aktif];
   return (
     <div>
-      <div className="flex gap-1">
+      <div className="bilah flex gap-1">
         {bagian.map((x, i) => (
           <button
             key={x.judul}
@@ -22,16 +22,18 @@ export default function SesiInteraktif() {
             aria-label={`${x.judul}, ${x.menit} menit`}
             onClick={() => setAktif(i)}
             style={{ flexGrow: x.menit }}
-            className="h-14 min-w-14 basis-0 cursor-pointer rounded-full bg-isian text-sm tabular-nums transition-colors hover:bg-batas aria-pressed:bg-tinta aria-pressed:text-kanvas"
+            className="h-14 min-w-14 basis-0 cursor-pointer rounded-full bg-isian text-sm tabular-nums transition-[background-color,color,translate,scale] duration-300 ease-[cubic-bezier(0.3,1.8,0.5,1)] hover:bg-batas aria-pressed:bg-tinta aria-pressed:text-kanvas"
           >
             {x.menit}&prime;
           </button>
         ))}
       </div>
       <div aria-live="polite" className="mt-5 min-h-36">
+        <div key={aktif} className="berganti">
         <p className="text-sm text-redup">Menit {b.mulai}–{b.mulai + b.menit}</p>
         <h3 className="mt-1 text-2xl">{b.judul}</h3>
         <p className="mt-2 text-tinta">{b.isi}</p>
+        </div>
       </div>
       <p className="text-sm text-redup">Ketuk bagiannya. Ini contoh susunan, guru menyesuaikan dengan kemampuanmu.</p>
     </div>
